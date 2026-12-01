@@ -17,6 +17,7 @@ import MetaPixelRouteTracker from "./components/MetaPixelRouteTracker";
 import Lipolovers from "./pages/Lipolovers.tsx";
 import LipoloversWelcome from "./pages/LipoloversWelcome.tsx";
 import PreBlack from "./pages/PreBlack.tsx";
+import Movimento from "./pages/Movimento.tsx";
 import { PreBlackCampaignProvider } from "@/context/PreBlackCampaignContext";
 
 const queryClient = new QueryClient();
@@ -40,6 +41,7 @@ const App = () => (
           <Route path="/parceiros" element={<Parceiros />} />
           <Route path="/unsubscribe" element={<Unsubscribe />} />
           <Route path="/lipolovers" element={<Lipolovers />} />
+          <Route path="/movimento" element={<Movimento />} />
           <Route path="/pre-black" element={<PreBlack />} />
           <Route path="/black" element={<BlackRedirect />} />
           <Route path="/lipolovers/boas-vindas" element={<LipoloversWelcome />} />
