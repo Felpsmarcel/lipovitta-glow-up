@@ -19,7 +19,6 @@ import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import AffiliateFloatingButton from "@/components/AffiliateFloatingButton";
 import ExitIntentPopup from "@/components/ExitIntentPopup";
-import PreBlackHomeBanner from "@/components/PreBlackHomeBanner";
 import PreBlackLiveHero from "@/components/pre-black/PreBlackLiveHero";
 import { usePreBlackCampaign, PreBlackDemoNotice } from "@/context/PreBlackCampaignContext";
 
@@ -33,16 +32,15 @@ const Index = () => {
     <div className={`min-h-screen bg-background${live ? " lipovitta-campaign" : ""}`}>
       <PreBlackDemoNotice />
         <SEOHead
-          title={live ? "Pré Black LipoVitta — 30% OFF com o cupom BLACKLIPOVITTA" : "Pré Black LipoVitta — 18/10 às 8h"}
+          title={live ? "Pré Black LipoVitta — 30% OFF com o cupom BLACKLIPOVITTA" : "LipoVitta — Suplemento Natural para Lipedema"}
           description={live
             ? "A Pré Black LipoVitta começou: use o cupom BLACKLIPOVITTA no checkout e ganhe 30% OFF em todos os produtos."
-            : "A Pré Black LipoVitta começa em 18/10 às 8h da Bahia: 30% OFF em todos os produtos."}
+            : "LipoVitta: suplemento natural com Curcumina, Dimpless® e Resveratrol para a rotina de cuidado diário. Frete grátis a partir de R$400."}
           keywords="comprar LipoVitta, LipoVitta preço, LipoVitta onde comprar"
           ogType="product"
           canonicalUrl="https://lipovitta.site/"
         />
       <Navbar />
-      <PreBlackHomeBanner />
       <main>
         {/* Hero: versão comercial Pré-Black após a abertura; hero padrão antes */}
         {live ? (

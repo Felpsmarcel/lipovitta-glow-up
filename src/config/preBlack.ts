@@ -6,6 +6,8 @@
 export const PRE_BLACK_CONFIG = {
   /** Abertura oficial da Pré Black: domingo 18/10/2026 às 08:00 (America/Bahia). */
   startsAt: "2026-10-18T08:00:00-03:00",
+  /** Fim da campanha: 01/12/2026 00:00 (America/Bahia); depois voltam os preços padrão. */
+  endsAt: "2026-12-01T00:00:00-03:00",
   /** Rótulos de data derivados de startsAt — nunca editar textos soltos nas páginas. */
   dateLabel: "18 de outubro",
   shortDateLabel: "18/10",
@@ -29,7 +31,7 @@ export type PreBlackPhase = "teaser" | "live";
 
 /** Fase da campanha: antes da abertura (antecipação) ou após (vendas). */
 export function getPreBlackPhase(now = Date.now()): PreBlackPhase {
-  return now >= new Date(PRE_BLACK_CONFIG.startsAt).getTime() ? "live" : "teaser";
+  return now >= new Date(PRE_BLACK_CONFIG.startsAt).getTime() && now < new Date(PRE_BLACK_CONFIG.endsAt).getTime() ? "live" : "teaser";
 }
 
 /**

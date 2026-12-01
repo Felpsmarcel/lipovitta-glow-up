@@ -15,6 +15,7 @@ describe("Pré Black campaign rules", () => {
     expect(getPreBlackPhase(Date.parse("2026-10-18T10:59:59Z"))).toBe("teaser");
     expect(getPreBlackPhase(Date.parse("2026-10-18T11:00:00Z"))).toBe("live");
     expect(getPreBlackPhase(Date.parse("2026-10-19T00:00:00Z"))).toBe("live");
+    expect(getPreBlackPhase(Date.parse("2026-12-01T03:00:00Z"))).toBe("teaser");
   });
   it("demo override only accepts teaser/live and never changes the real clock", () => {
     const before = Date.parse("2026-10-17T00:00:00Z");
