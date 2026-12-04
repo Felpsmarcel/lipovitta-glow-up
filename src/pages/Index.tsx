@@ -1,4 +1,5 @@
 import claraPreBlack from "@/assets/clara-foto.jpg";
+import claraVideo from "@/assets/clara-hero.mp4.asset.json";
 import { SEOHead } from "@/components/SEOHead";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
@@ -51,12 +52,30 @@ const Index = () => {
           <HeroSection />
         )}
 
-        {live && <OfferSection />}
+        {/* Keep the original catalog, availability, pricing and checkout handlers. */}
+        <OfferSection />
 
         {live && <section className="pb-clara" aria-labelledby="pb-clara-title"><div className="pb-clara-inner">
           <img src={claraPreBlack} alt="Clara Caldas com as Cápsulas LipoVitta" width="900" height="1600" loading="lazy" />
           <div><small>LipoVitta por Clara Caldas</small><h2 id="pb-clara-title">Seu cuidado.<br />Sua rotina. Sua LipoVitta.</h2><p>Cápsulas e Shot Matinal: escolha os produtos que combinam com a sua rotina e aproveite 30% de desconto na Pré Black.</p><a href="#precos">ESCOLHER MEUS FAVORITOS</a></div>
         </div></section>}
+
+        {!live && (
+          <section aria-labelledby="lv-clara-title" className="bg-[#F7F5F1] py-12 md:py-20">
+            <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
+              <div className="mx-auto w-full max-w-[340px] overflow-hidden bg-[#4667B4]">
+                <video src={claraVideo.url} poster={claraPreBlack} controls playsInline preload="none"
+                  aria-label="Conheça Clara Caldas" className="aspect-[4/5] w-full object-cover" />
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4667B4]">Por Clara Caldas</p>
+                <h2 id="lv-clara-title" className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[#4667B4] md:text-5xl">O autocuidado faz parte da nossa história.</h2>
+                <p className="mt-5 max-w-lg text-base leading-relaxed text-[#333333]">Conheça a história por trás da LipoVitta e a proposta de uma rotina de cuidado diário.</p>
+                <a href="#rotina" className="mt-6 inline-flex min-h-11 items-center font-semibold text-[#4667B4] underline underline-offset-4">Conhecer a rotina</a>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Routine: light grey */}
         <RoutineSection />
@@ -89,8 +108,6 @@ const Index = () => {
         <SectionSwoosh direction="blue-to-white" />
         <CTABanner location="banner_ingredientes" eyebrow="Ingredientes escolhidos com critério. Rotina simples." label="ESCOLHER MEU KIT" />
 
-        {/* Offer: light grey */}
-        {!live && <OfferSection />}
 
         {/* → FAQ: AZUL */}
         <SectionSwoosh direction="white-to-blue" />
