@@ -53,7 +53,7 @@ const Index = () => {
         )}
 
         {/* Keep the original catalog, availability, pricing and checkout handlers. */}
-        <OfferSection />
+        {live ? <OfferSection /> : <div id="comprar"><div id="produtos"><OfferSection experience /></div></div>}
 
         {live && <section className="pb-clara" aria-labelledby="pb-clara-title"><div className="pb-clara-inner">
           <img src={claraPreBlack} alt="Clara Caldas com as Cápsulas LipoVitta" width="900" height="1600" loading="lazy" />

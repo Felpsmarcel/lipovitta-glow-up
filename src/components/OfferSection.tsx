@@ -1,3 +1,4 @@
+import "./home/home-experience.css";
 import { Button } from "@/components/ui/button";
 import { isCatalogItemAvailable } from "@/config/catalogAvailability";
 import CouponBadge from "@/components/pre-black/CouponBadge";
@@ -127,11 +128,11 @@ const KIT_COMPLETO: SelectedKit = { id: "kit-completo", name: "Kit Completo Lipo
 
 type PromoKit = SelectedKit & { originalValue: number; discountPct: number; hasDiscount: boolean };
 
-const OfferSection = () => {
+const OfferSection = ({ experience = false }: { experience?: boolean }) => {
   const sectionRef = useScrollAnimation();
   // Fase compartilhada da Pré Black: na virada, o desconto passa a 30%
   // em todos os produtos mesmo com a página já aberta.
-  const { phase } = usePreBlackCampaign();
+  const { phase, demo } = usePreBlackCampaign();
   const priceOf = (kit: SelectedKit): PromoKit => ({ ...kit, ...getCampaignPrice(kit.id as CatalogId, phase) });
   const promoCapsulas = priceOf(KIT_CAPSULAS);
   const promoShot = priceOf(KIT_SHOT);
@@ -142,6 +143,20 @@ const OfferSection = () => {
   const [flavorProtocolo, setFlavorProtocolo] = useState<FlavorId | null>(null);
   const [flavorShot, setFlavorShot] = useState<FlavorId | null>(null);
 
+
+  const [selectedProduct, setSelectedProduct] = useState<"protocolo" | "capsulas" | "shot-matinal">("protocolo");
+  useEffect(() => {
+    if (!experience) return;
+    const syncHash = () => {
+      const hash = window.location.hash;
+      if (hash === "#card-capsulas") setSelectedProduct("capsulas");
+      if (hash === "#card-shot") setSelectedProduct("shot-matinal");
+      if (hash === "#card-protocolo") setSelectedProduct("protocolo");
+    };
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, [experience]);
 
   /** Registra o clique no CTA e segue para a etapa de brinde. */
   const chooseKit = (kit: SelectedKit, location: string, label: string, flavor?: FlavorId | null) => {
@@ -186,6 +201,69 @@ const OfferSection = () => {
     return () => obs.disconnect();
   }, [sectionRef]);
 
+
+  if (experience && phase !== "live") {
+    const options = [
+      { id: "protocolo" as const, anchor: "card-protocolo", label: "Cápsulas + Shot", kit: promoProtocolo, location: "card_protocolo" },
+      { id: "capsulas" as const, anchor: "card-capsulas", label: "Cápsulas", kit: promoCapsulas, location: "card_capsulas" },
+      { id: "shot-matinal" as const, anchor: "card-shot", label: "Shot Matinal", kit: promoShot, location: "card_shot_matinal" },
+    ];
+    const option = options.find((item) => item.id === selectedProduct) ?? options[0];
+    const kit = option.kit;
+    const needsFlavor = selectedProduct !== "capsulas";
+    const flavor = selectedProduct === "protocolo" ? flavorProtocolo : flavorShot;
+    const setFlavor = selectedProduct === "protocolo" ? setFlavorProtocolo : setFlavorShot;
+    const shot = SHOT_FLAVORS.find((item) => item.id === flavor) ?? SHOT_FLAVORS[0];
+    const available = isCatalogItemAvailable(kit.id);
+    const title = selectedProduct === "protocolo" ? "Protocolo Favorito LipoVitta" : kit.name;
+    const label = "CONTINUAR PARA COMPRA";
+    return (
+      <section ref={sectionRef} id="precos" className="lv-shop" aria-labelledby="lv-shop-title">
+        <div className="lv-shop-shell">
+          <header className="lv-shop-heading">
+            <div><span className="lv-home-kicker">A sua escolha</span><h2 id="lv-shop-title">Monte seu ritual.</h2></div>
+            <p>Escolha seu produto ou kit. Se incluir o Shot Matinal, selecione também o sabor.</p>
+          </header>
+          <div className="lv-shop-tabs" role="group" aria-label="Escolher produto">
+            {options.map((item) => (
+              <button key={item.id} id={item.anchor} type="button" aria-pressed={selectedProduct === item.id} onClick={() => setSelectedProduct(item.id)}>
+                {item.label}
+              </button>
+            ))}
+          </div>
+          <div className="lv-shop-grid">
+            <div className="lv-shop-gallery">
+              <div className="lv-shop-gallery-pics">
+                {selectedProduct !== "shot-matinal" && <ResponsiveImage picture={capsulasImg} alt="LipoVitta Cápsulas" sizes="(min-width: 768px) 340px, 80vw" />}
+                {needsFlavor && <ResponsiveImage picture={shot.picture} alt={"Shot Matinal sabor " + shot.label} sizes="(min-width: 768px) 300px, 80vw" />}
+              </div>
+              <small>{needsFlavor && !flavor ? "Imagem ilustrativa do sabor Abacaxi. Escolha seu sabor ao lado." : title + (needsFlavor ? " · " + shot.label : "")}</small>
+            </div>
+            <div className="lv-shop-info">
+              <span className="lv-home-kicker">{kit.productCount === 2 ? "Kit com 2 produtos" : "1 unidade"}</span>
+              <h3>{title}</h3>
+              <p>{selectedProduct === "protocolo" ? "Cápsulas LipoVitta e Shot Matinal em um único pedido." : selectedProduct === "capsulas" ? "Suplemento alimentar em cápsulas." : "Suplemento alimentar em pó, em três sabores."}</p>
+              {needsFlavor && <FlavorPicker value={flavor} onChange={setFlavor} idPrefix={selectedProduct === "protocolo" ? "protocolo" : "shot"} />}
+              <div aria-live="polite">
+                {kit.hasDiscount && <p className="text-sm"><s>R$ {formatMoney(kit.originalValue)}</s> · Economia de R$ {formatMoney(kit.originalValue - kit.value)}</p>}
+                <div className="lv-shop-price">R$ {formatMoney(kit.value)}</div>
+                <p className="text-sm mt-1">ou 3x de R$ {formatMoney(kit.value / 3)} sem juros</p>
+              </div>
+              <button className="lv-shop-buy" type="button" disabled={demo || !available || (needsFlavor && !flavor)} onClick={() => chooseKit(kit, option.location, label, needsFlavor ? flavor : null)}>
+                {demo ? "Compra desativada na demonstração" : !available ? "Indisponível" : needsFlavor && !flavor ? "Escolha um sabor" : "Continuar para compra"}
+              </button>
+              <p className="text-xs text-muted-foreground">Confira o sabor, o valor final e as condições de pagamento na Yampi.</p>
+              {selectedProduct === "protocolo" ? <KitIngredients productIds={["capsulas", "shot-matinal"]} /> : <>
+                <IngredientsAccordion product={PRODUCT_INGREDIENTS[selectedProduct]} />
+                <NutritionAccordion product={PRODUCT_INGREDIENTS[selectedProduct]} />
+              </>}
+            </div>
+          </div>
+          <p className="lv-shop-legal">Este produto não é medicamento. Não substitui uma alimentação equilibrada. Não tem finalidade de diagnosticar, tratar, curar ou prevenir doenças. Gestantes, lactantes, crianças, pessoas com doenças ou em uso de medicamentos devem consultar um profissional de saúde antes do uso.</p>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section ref={sectionRef} id="precos" className="pt-24 md:pt-32 pb-16 md:pb-20" style={{ background: "#F5F7FA" }}>
