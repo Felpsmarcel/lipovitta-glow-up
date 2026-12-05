@@ -39,3 +39,38 @@
 .lv-shop h2{font-weight:700;line-height:1.04;letter-spacing:-.045em}
 .lv-shop .lv-home-kicker{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;line-height:1.5}
 .lv-shop :focus-visible{outline:3px solid var(--lv-terra);outline-offset:3px}
+
+/* V4 evergreen homepage: scoped layout and accessible motion. */
+.lv-founder-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);background:#4667b4;color:#fff;max-width:1440px;margin:auto}
+.lv-founder-photo{min-height:460px;overflow:hidden;background:#e8e3db}
+.lv-founder-photo img{display:block;width:100%;height:100%;max-height:690px;object-fit:cover;object-position:center 45%}
+.lv-founder-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(26px,5vw,80px);gap:22px}
+.lv-founder-copy h1{font-size:clamp(40px,5.5vw,76px);line-height:1.02;letter-spacing:-.045em;font-weight:700}
+.lv-founder-copy>p:not(.lv-home-kicker){max-width:42ch;line-height:1.6}
+.lv-founder-copy a{display:flex;justify-content:space-between;align-items:center;gap:14px;background:white;color:#294780;padding:15px 20px;min-height:54px;font-weight:700;max-width:430px}
+.lv-founder-copy a:focus-visible,.lv-stories button:focus-visible,.lv-rail-track:focus-visible,.lv-formula button:focus-visible{outline:3px solid #c37a4a;outline-offset:3px}
+.lv-stories{background:#fff;padding:clamp(38px,6vw,78px) 20px;color:#20304f}
+.lv-stories-shell{max-width:1180px;margin:auto}
+.lv-stories h2,.lv-formula h2{font-size:clamp(30px,4vw,54px);line-height:1.08;letter-spacing:-.035em;font-weight:700;margin:12px 0}
+.lv-stories h2{color:#4667b4}
+.lv-stories-shell>p:not(.lv-home-kicker){max-width:72ch;line-height:1.6}
+.lv-rail-controls{display:flex;justify-content:flex-end;gap:8px;margin:14px 0}
+.lv-rail-controls button{display:grid;place-items:center;width:44px;height:44px;border:1px solid #cdd4e1;color:#294780;background:white;border-radius:50%}
+.lv-rail-controls button:disabled{opacity:.45}
+.lv-rail-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 16px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.lv-rail-item{flex:0 0 min(340px,82vw);scroll-snap-align:start;min-width:0}
+.lv-review-quote{background:#f3f5ed;border:1px solid #dce2d1;min-height:220px;padding:25px;display:flex;flex-direction:column;gap:14px;border-radius:8px}
+.lv-review-quote span,.lv-review-quote small{font-size:12px;line-height:1.5}
+.lv-review-quote p{font-size:22px;font-weight:600;line-height:1.3;color:#294780}
+.lv-review-card{display:block;width:100%;background:#f5f5f5;border:1px solid #e0e2e4;padding:8px;border-radius:8px}
+.lv-review-image{width:100%;height:360px;object-fit:contain}
+.lv-formula{background:#4667b4;color:white;padding:clamp(40px,7vw,80px) 20px}
+.lv-formula-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.lv-formula p{line-height:1.6}
+.lv-formula-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.lv-formula-tabs button{min-height:44px;padding:10px 15px;border:1px solid white;border-radius:24px;font-size:14px}
+.lv-formula-tabs button[aria-pressed=true]{background:white;color:#294780;font-weight:600}
+.lv-formula-detail{background:#f7f7f3;color:#20304f;padding:22px;min-height:138px;border-radius:6px}
+.lv-formula-detail h3{font-size:24px;font-weight:700;margin-bottom:8px;color:#294780}
+@media(max-width:767px){.lv-founder-hero{grid-template-columns:1fr}.lv-founder-photo{min-height:0;height:min(122vw,560px)}.lv-founder-photo img{object-position:center 44%}.lv-founder-copy{gap:16px;padding:26px 20px 32px}.lv-formula-inner{grid-template-columns:1fr;gap:24px}}
+@media(prefers-reduced-motion:reduce){.lv-rail-track{scroll-behavior:auto!important}}

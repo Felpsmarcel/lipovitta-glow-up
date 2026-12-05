@@ -1,5 +1,6 @@
-import { useState, useEffect, useRef } from "react";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { useState } from "react";
+import { ReviewRail } from "@/components/home/ReviewRail";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
 import desinchar from "@/assets/testimonials/desinchar.jpg?w=480;960&format=avif;webp;jpg&as=picture";
 import pesoPernas from "@/assets/testimonials/peso-pernas.jpg?w=480;960&format=avif;webp;jpg&as=picture";
@@ -11,114 +12,43 @@ import peleMelhora from "@/assets/testimonials/pele-melhora.jpg?w=480;960&format
 import naoEraEsforco from "@/assets/testimonials/nao-era-esforco.jpg?w=480;960&format=avif;webp;jpg&as=picture";
 
 
-function useAnimatedCounter(target: number, duration = 2000) {
-  const [count, setCount] = useState(0);
-  const [hasAnimated, setHasAnimated] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasAnimated) {
-          setHasAnimated(true);
-          const start = performance.now();
-          const animate = (now: number) => {
-            const elapsed = now - start;
-            const progress = Math.min(elapsed / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            setCount(Math.floor(eased * target));
-            if (progress < 1) requestAnimationFrame(animate);
-          };
-          requestAnimationFrame(animate);
-        }
-      },
-      { threshold: 0.5 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [hasAnimated, target, duration]);
-
-  return { count, ref };
-}
-
 type TestimonialItem =
   | { kind: "picture"; picture: typeof desinchar; alt: string }
   | { kind: "url"; url: string; alt: string };
 
 const testimonials: TestimonialItem[] = [
-  { kind: "picture", picture: desinchar, alt: "Você começa a desinchar de verdade — depoimento visual LipoVitta" },
-  { kind: "picture", picture: pesoPernas, alt: "A sensação de peso nas pernas diminui — depoimento visual LipoVitta" },
-  { kind: "url", url: inflamacao, alt: "A inflamação do corpo começa a reduzir — depoimento visual LipoVitta" },
-  { kind: "picture", picture: corpoPedindoAjuda, alt: "Não era só inchaço, era seu corpo pedindo ajuda — depoimento LipoVitta" },
-  { kind: "picture", picture: peleMelhora, alt: "A aparência da pele melhora — depoimento visual LipoVitta" },
-  { kind: "picture", picture: naoEraEsforco, alt: "Não era falta de esforço — depoimento visual LipoVitta" },
+  { kind: "picture", picture: desinchar, alt: "Registro de cliente — material em revisão" },
+  { kind: "picture", picture: pesoPernas, alt: "Registro de cliente — material em revisão" },
+  { kind: "url", url: inflamacao, alt: "Registro de cliente — material em revisão" },
+  { kind: "picture", picture: corpoPedindoAjuda, alt: "Registro de cliente — material em revisão" },
+  { kind: "picture", picture: peleMelhora, alt: "Registro de cliente — material em revisão" },
+  { kind: "picture", picture: naoEraEsforco, alt: "Registro de cliente — material em revisão" },
 ];
 
+
 export default function TestimonialsSection() {
-  const { count, ref: counterRef } = useAnimatedCounter(1000);
-  const sectionRef = useScrollAnimation();
-
-  return (
-    <section ref={sectionRef} className="bg-white py-12 md:py-16 px-4">
-      <div className="max-w-6xl mx-auto">
-        {/* Title */}
-        <h2 data-animate className="font-display text-3xl md:text-4xl lg:text-5xl font-medium text-lipovitta-blue-dark text-center">
-          O que nossas clientes dizem
-        </h2>
-        <div className="mx-auto mt-4 h-[3px] w-20 rounded-full bg-gradient-to-r from-lipovitta-blue-medium to-lipovitta-green" />
-        <p data-animate className="font-display italic text-center text-lg md:text-xl mt-4 mb-10" style={{ color: "#8FAE82" }}>
-          Prints reais. Resultados reais.
-        </p>
-
-        {/* Mosaico de depoimentos — imagens inteiras, sem corte */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4 items-start">
-          {testimonials.map((t, i) => {
-            const rotations = [
-              "rotate-[-0.4deg]",
-              "rotate-[0.5deg]",
-              "rotate-[-0.3deg]",
-              "rotate-[0.4deg]",
-              "rotate-[-0.5deg]",
-              "rotate-[0.3deg]",
-            ];
-            const className = "w-full h-auto rounded-2xl shadow-sm";
-            const wrapperClass = `${rotations[i]} ${i % 3 === 1 ? "lg:translate-y-4" : ""}`;
-            if (t.kind === "url") {
-              return (
-                <div key={i} className={wrapperClass}>
-                  <img src={t.url} alt={t.alt} loading="lazy" decoding="async" className={className} />
-                </div>
-              );
-            }
-            return (
-              <div key={i} className={wrapperClass}>
-                <ResponsiveImage
-                  picture={t.picture}
-                  alt={t.alt}
-                  loading="lazy"
-                  sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
-                  className={className}
-                />
-              </div>
-            );
-          })}
-        </div>
-
-
-
-        {/* Animated counter */}
-        <div ref={counterRef} className="text-center mt-14">
-          <p className="font-sans font-normal text-base md:text-lg text-lipovitta-text">
-            <span className="font-sans text-3xl md:text-4xl font-semibold text-lipovitta-green">
-              Mais de {count.toLocaleString("pt-BR")}
-            </span>{" "}
-            mulheres já usam LipoVitta na rotina.
-          </p>
-        </div>
-
-      </div>
-    </section>
-  );
+  const [active, setActive] = useState<TestimonialItem | null>(null);
+  // Editorial gate: existing screenshots require review of claims and personal data.
+  const showReview = import.meta.env.DEV && new URLSearchParams(window.location.search).get("revisao-depoimentos") === "1";
+  const renderImage = (item: TestimonialItem, large = false) => item.kind === "url"
+    ? <img src={item.url} alt={item.alt} loading="lazy" decoding="async" className={large ? "max-h-[75vh] w-full object-contain" : "lv-review-image"} />
+    : <ResponsiveImage picture={item.picture} alt={item.alt} loading="lazy" sizes={large ? "90vw" : "(min-width: 768px) 360px, 80vw"} className={large ? "max-h-[75vh] w-full object-contain" : "lv-review-image"} />;
+  // No fabricated quotes or customer counts. These excerpts come from the uploaded video transcript.
+  const excerpts = [
+    { id: "rotina", content: <blockquote className="lv-review-quote"><span>Experiência compartilhada em vídeo</span><p>“Tem meses que eu estou na academia já, gente.”</p><small>Trecho do relato sobre rotina pessoal. Não demonstra eficácia do suplemento.</small></blockquote> },
+    { id: "contexto", content: <blockquote className="lv-review-quote"><span>Experiência compartilhada em vídeo</span><p>“Isso não é milagre.”</p><small>Trecho da mesma cliente, que descreve alimentação e atividade física.</small></blockquote> },
+  ];
+  return <section id="historias" className="lv-stories" aria-labelledby="lv-stories-title">
+    <div className="lv-stories-shell">
+      <p className="lv-home-kicker">Histórias de autocuidado</p>
+      <h2 id="lv-stories-title">Cada mulher tem sua própria jornada.</h2>
+      <p>Experiências pessoais fazem parte da nossa comunidade. Nenhum relato representa garantia de resultado.</p>
+      <ReviewRail label="Relatos de autocuidado" items={excerpts} />
+      {showReview && <><p className="mt-6 text-sm font-semibold">Prévia editorial interna — não publicar sem revisão.</p>
+        <ReviewRail label="Prévia de depoimentos existentes" items={testimonials.map((item,i) => ({id: String(i), content: <button type="button" className="lv-review-card" onClick={() => setActive(item)} aria-label={"Ampliar registro " + (i+1)}>{renderImage(item)}</button>}))} />
+        <Dialog open={active !== null} onOpenChange={open => { if (!open) setActive(null); }}>
+          <DialogContent className="max-w-3xl max-h-[95vh] overflow-auto"><DialogTitle>Registro de cliente em revisão</DialogTitle><DialogDescription>Prévia interna, sem alegação de eficácia.</DialogDescription>{active && renderImage(active, true)}</DialogContent>
+        </Dialog></>}
+    </div>
+  </section>;
 }

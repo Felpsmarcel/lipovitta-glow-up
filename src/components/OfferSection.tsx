@@ -144,7 +144,7 @@ const OfferSection = ({ experience = false }: { experience?: boolean }) => {
   const [flavorShot, setFlavorShot] = useState<FlavorId | null>(null);
 
 
-  const [selectedProduct, setSelectedProduct] = useState<"protocolo" | "capsulas" | "shot-matinal">("protocolo");
+  const [selectedProduct, setSelectedProduct] = useState<"protocolo" | "capsulas" | "shot-matinal">("capsulas");
   useEffect(() => {
     if (!experience) return;
     const syncHash = () => {
@@ -204,8 +204,8 @@ const OfferSection = ({ experience = false }: { experience?: boolean }) => {
 
   if (experience && phase !== "live") {
     const options = [
-      { id: "protocolo" as const, anchor: "card-protocolo", label: "Cápsulas + Shot", kit: promoProtocolo, location: "card_protocolo" },
       { id: "capsulas" as const, anchor: "card-capsulas", label: "Cápsulas", kit: promoCapsulas, location: "card_capsulas" },
+      { id: "protocolo" as const, anchor: "card-protocolo", label: "Cápsulas + Shot", kit: promoProtocolo, location: "card_protocolo" },
       { id: "shot-matinal" as const, anchor: "card-shot", label: "Shot Matinal", kit: promoShot, location: "card_shot_matinal" },
     ];
     const option = options.find((item) => item.id === selectedProduct) ?? options[0];

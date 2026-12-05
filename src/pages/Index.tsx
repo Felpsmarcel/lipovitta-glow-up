@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import RoutineSection from "@/components/RoutineSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import FormulaStory from "@/components/home/FormulaStory";
 import BenefitsSection from "@/components/BenefitsSection";
 import CTABanner from "@/components/CTABanner";
 import ForWhoSection from "@/components/ForWhoSection";
@@ -33,10 +34,10 @@ const Index = () => {
     <div className={`min-h-screen bg-background${live ? " lipovitta-campaign" : ""}`}>
       <PreBlackDemoNotice />
         <SEOHead
-          title={live ? "Pré Black LipoVitta — 30% OFF com o cupom BLACKLIPOVITTA" : "LipoVitta — Suplemento Natural para Lipedema"}
+          title={live ? "Pré Black LipoVitta — 30% OFF com o cupom BLACKLIPOVITTA" : "LipoVitta — Cápsulas e autocuidado"}
           description={live
             ? "A Pré Black LipoVitta começou: use o cupom BLACKLIPOVITTA no checkout e ganhe 30% OFF em todos os produtos."
-            : "LipoVitta: suplemento natural com Curcumina, Dimpless® e Resveratrol para a rotina de cuidado diário. Frete grátis a partir de R$400."}
+            : "Conheça os suplementos alimentares LipoVitta e escolha os produtos para sua rotina de autocuidado."}
           keywords="comprar LipoVitta, LipoVitta preço, LipoVitta onde comprar"
           ogType="product"
           canonicalUrl="https://lipovitta.site/"
@@ -54,6 +55,8 @@ const Index = () => {
 
         {/* Keep the original catalog, availability, pricing and checkout handlers. */}
         {live ? <OfferSection /> : <div id="comprar"><div id="produtos"><OfferSection experience /></div></div>}
+
+        {!live && <TestimonialsSection />}
 
         {live && <section className="pb-clara" aria-labelledby="pb-clara-title"><div className="pb-clara-inner">
           <img src={claraPreBlack} alt="Clara Caldas com as Cápsulas LipoVitta" width="900" height="1600" loading="lazy" />
@@ -80,8 +83,8 @@ const Index = () => {
         {/* Routine: light grey */}
         <RoutineSection />
 
-        {/* Testimonials: branco (denso) */}
-        <TestimonialsSection />
+        {live && <TestimonialsSection />}
+        {!live && <FormulaStory />}
 
         {/* → Benefits: AZUL */}
         <SectionSwoosh direction="white-to-blue" />
