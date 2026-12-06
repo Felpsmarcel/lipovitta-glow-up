@@ -27,9 +27,9 @@ export function ReviewRail({ items, label }: { items: RailItem[]; label: string 
     const child = el.firstElementChild as HTMLElement | null;
     const step = (child?.offsetWidth ?? el.clientWidth) + 16;
     const max = el.scrollWidth - el.clientWidth;
-    if (direction > 0 && el.scrollLeft >= max - 3) el.scrollTo({ left: 0, behavior: reduceMotion ? "instant" : "smooth" });
-    else if (direction < 0 && el.scrollLeft <= 3) el.scrollTo({ left: max, behavior: reduceMotion ? "instant" : "smooth" });
-    else el.scrollBy({ left: step * direction, behavior: reduceMotion ? "instant" : "smooth" });
+    if (direction > 0 && el.scrollLeft >= max - 3) el.scrollTo({ left: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    else if (direction < 0 && el.scrollLeft <= 3) el.scrollTo({ left: max, behavior: reduceMotion ? "auto" : "smooth" });
+    else el.scrollBy({ left: step * direction, behavior: reduceMotion ? "auto" : "smooth" });
   }
   useEffect(() => {
     if (paused || hovered || focused || !visible || reduceMotion || items.length < 2) return;
@@ -52,7 +52,7 @@ export function ReviewRail({ items, label }: { items: RailItem[]; label: string 
         <button type="button" onClick={() => setPaused(p => !p)} disabled={reduceMotion} aria-label={paused ? "Retomar movimento" : "Pausar movimento"}>{paused || reduceMotion ? <Play size={18}/> : <Pause size={18}/>}</button>
         <button type="button" onClick={() => { setPaused(true); move(1); }} aria-label="Próximo"><ChevronRight size={20}/></button>
       </div>
-      <div ref={viewport} className="lv-rail-track" tabIndex={0} onPointerDown={() => setPaused(true)} onKeyDown={(e) => { if(e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); setPaused(true); move(e.key === "ArrowRight" ? 1 : -1); } }}>
+      <div ref={viewport} className="lv-rail-track" tabIndex={0} onPointerDown={() => setPaused(true)} onKeyDown={(e) => { if(e.target === e.currentTarget && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { e.preventDefault(); setPaused(true); move(e.key === "ArrowRight" ? 1 : -1); } }}>
         {items.map(item => <div className="lv-rail-item" key={item.id}>{item.content}</div>)}
       </div>
     </div>

@@ -6,6 +6,7 @@ import HeroSection from "@/components/HeroSection";
 import RoutineSection from "@/components/RoutineSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import FormulaStory from "@/components/home/FormulaStory";
+import PrivateMediaReview from "@/components/home/PrivateMediaReview";
 import BenefitsSection from "@/components/BenefitsSection";
 import CTABanner from "@/components/CTABanner";
 import ForWhoSection from "@/components/ForWhoSection";
@@ -31,7 +32,7 @@ const Index = () => {
 
   return (
   <GiftFlowProvider>
-    <div className={`min-h-screen bg-background${live ? " lipovitta-campaign" : ""}`}>
+    <div className={`min-h-screen bg-background${live ? " lipovitta-campaign" : " lv-v4-home"}`}>
       <PreBlackDemoNotice />
         <SEOHead
           title={live ? "Pré Black LipoVitta — 30% OFF com o cupom BLACKLIPOVITTA" : "LipoVitta — Cápsulas e autocuidado"}
@@ -57,6 +58,7 @@ const Index = () => {
         {live ? <OfferSection /> : <div id="comprar"><div id="produtos"><OfferSection experience /></div></div>}
 
         {!live && <TestimonialsSection />}
+        {!live && import.meta.env.DEV && new URLSearchParams(window.location.search).get("revisao-midias") === "1" && <PrivateMediaReview />}
 
         {live && <section className="pb-clara" aria-labelledby="pb-clara-title"><div className="pb-clara-inner">
           <img src={claraPreBlack} alt="Clara Caldas com as Cápsulas LipoVitta" width="900" height="1600" loading="lazy" />

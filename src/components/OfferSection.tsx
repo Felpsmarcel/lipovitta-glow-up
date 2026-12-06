@@ -232,10 +232,10 @@ const OfferSection = ({ experience = false }: { experience?: boolean }) => {
             ))}
           </div>
           <div className="lv-shop-grid">
-            <div className="lv-shop-gallery">
+            <div className="lv-shop-gallery" data-flavor={needsFlavor ? shot.id : "capsulas"}>
               <div className="lv-shop-gallery-pics">
                 {selectedProduct !== "shot-matinal" && <ResponsiveImage picture={capsulasImg} alt="LipoVitta Cápsulas" sizes="(min-width: 768px) 340px, 80vw" />}
-                {needsFlavor && <ResponsiveImage picture={shot.picture} alt={"Shot Matinal sabor " + shot.label} sizes="(min-width: 768px) 300px, 80vw" />}
+                {needsFlavor && <ResponsiveImage key={shot.id} picture={shot.picture} alt={"Shot Matinal sabor " + shot.label} sizes="(min-width: 768px) 300px, 80vw" />}
               </div>
               <small>{needsFlavor && !flavor ? "Imagem ilustrativa do sabor Abacaxi. Escolha seu sabor ao lado." : title + (needsFlavor ? " · " + shot.label : "")}</small>
             </div>
@@ -252,6 +252,13 @@ const OfferSection = ({ experience = false }: { experience?: boolean }) => {
               <button className="lv-shop-buy" type="button" disabled={demo || !available || (needsFlavor && !flavor)} onClick={() => chooseKit(kit, option.location, label, needsFlavor ? flavor : null)}>
                 {demo ? "Compra desativada na demonstração" : !available ? "Indisponível" : needsFlavor && !flavor ? "Escolha um sabor" : "Continuar para compra"}
               </button>
+              <div className="lv-mobile-buy" aria-label="Compra rápida">
+                <div><span>{option.label}{needsFlavor && flavor ? " · " + shot.label : ""}</span><strong>R$ {formatMoney(kit.value)}</strong></div>
+                <button type="button" disabled={demo || !available || (needsFlavor && !flavor)}
+                  onClick={() => chooseKit(kit, option.location + "_mobile", label, needsFlavor ? flavor : null)}>
+                  {demo ? "Modo demonstração" : !available ? "Indisponível" : needsFlavor && !flavor ? "Escolha um sabor" : "Comprar"}
+                </button>
+              </div>
               <p className="text-xs text-muted-foreground">Confira o sabor, o valor final e as condições de pagamento na Yampi.</p>
               {selectedProduct === "protocolo" ? <KitIngredients productIds={["capsulas", "shot-matinal"]} /> : <>
                 <IngredientsAccordion product={PRODUCT_INGREDIENTS[selectedProduct]} />
