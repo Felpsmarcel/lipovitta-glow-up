@@ -1,0 +1,164 @@
+/* Homepage only. Brand palette from the official LipoVitta manual.
+   Poppins remains the existing site font until the Hugolers/Avenir files and
+   subtitle discrepancy are resolved. No changes to global tokens. */
+.lv-home-kicker{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;line-height:1.5}
+.lv-shop{background:#f7f7f3;padding:clamp(40px,6vw,80px) 20px;color:var(--lv-ink);scroll-margin-top:84px}
+.lv-shop-shell{max-width:1180px;margin:auto}
+.lv-shop-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:28px}
+.lv-shop-heading h2{font-size:clamp(34px,4.6vw,64px);color:var(--lv-blue);margin-top:8px}
+.lv-shop-heading p{max-width:33ch;font-size:15px;line-height:1.6}
+.lv-shop-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.lv-shop-tabs button{min-height:58px;padding:12px 10px;background:white;border:1px solid #cdd4e1;border-radius:4px;font-weight:600;font-size:14px;line-height:1.4;scroll-margin-top:90px}
+.lv-shop-tabs button[aria-pressed=true]{background:var(--lv-blue);color:white;border-color:var(--lv-blue)}
+.lv-shop-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);background:white;border:1px solid #dce0e5;overflow:hidden}
+.lv-shop-gallery{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:440px;padding:24px;gap:20px;background:white;border-right:1px solid #e1e4e8}
+.lv-shop-gallery-pics{display:flex;align-items:flex-end;justify-content:center;gap:12px;width:100%;height:clamp(230px,31vw,390px)}
+.lv-shop-gallery-pics picture{min-width:0;flex:0 1 48%;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.lv-shop-gallery-pics picture:only-child{flex-basis:85%}
+.lv-shop-gallery-pics img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.lv-shop-gallery small{font-size:12px;text-align:center;color:#505969}
+.lv-shop-info{padding:clamp(22px,4vw,48px);display:flex;flex-direction:column;gap:16px;min-width:0}
+.lv-shop-info h3{font-size:clamp(25px,3vw,38px);line-height:1.12;font-weight:700;letter-spacing:-.035em;color:var(--lv-blue)}
+.lv-shop-info p{line-height:1.6}
+.lv-shop-price{font-size:clamp(30px,4vw,44px);font-weight:700;color:var(--lv-blue);letter-spacing:-.04em;line-height:1.1}
+.lv-shop-buy{background:var(--lv-blue);color:white;font-weight:700;min-height:56px;padding:12px 16px;border-radius:4px}
+.lv-shop-buy:disabled{background:#e2e5eb;color:#505969;cursor:not-allowed}
+.lv-shop-buy:not(:disabled):hover{background:#355394}
+.lv-shop-legal{font-size:12px;line-height:1.6;color:#505969;margin:20px 0 0;max-width:90ch}
+@media(max-width:767px){
+.lv-shop-heading{display:block}
+.lv-shop-heading p{margin-top:12px}
+.lv-shop-tabs button{font-size:12px;min-height:56px;padding:8px 5px}
+.lv-shop-grid{grid-template-columns:1fr}
+.lv-shop-gallery{min-height:0;padding:20px 12px;border-right:0;border-bottom:1px solid #e1e4e8;gap:12px}
+.lv-shop-gallery-pics{height:245px}
+.lv-shop-info{padding:22px 16px}
+}
+
+.lv-shop{--lv-blue:#4667B4;--lv-olive:#9BAE52;--lv-terra:#C37A4A;--lv-ink:#20304f;font-family:Poppins,sans-serif}
+.lv-shop h2{font-weight:700;line-height:1.04;letter-spacing:-.045em}
+.lv-shop .lv-home-kicker{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;line-height:1.5}
+.lv-shop :focus-visible{outline:3px solid var(--lv-terra);outline-offset:3px}
+
+/* V4 evergreen homepage: scoped layout and accessible motion. */
+.lv-founder-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);background:#4667b4;color:#fff;max-width:1440px;margin:auto}
+.lv-founder-photo{min-height:460px;overflow:hidden;background:#e8e3db}
+.lv-founder-photo img{display:block;width:100%;height:100%;max-height:690px;object-fit:cover;object-position:center 45%}
+.lv-founder-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(26px,5vw,80px);gap:22px}
+.lv-founder-copy h1{font-size:clamp(40px,5.5vw,76px);line-height:1.02;letter-spacing:-.045em;font-weight:700}
+.lv-founder-copy>p:not(.lv-home-kicker){max-width:42ch;line-height:1.6}
+.lv-founder-copy a{display:flex;justify-content:space-between;align-items:center;gap:14px;background:white;color:#294780;padding:15px 20px;min-height:54px;font-weight:700;max-width:430px}
+.lv-founder-copy a:focus-visible,.lv-stories button:focus-visible,.lv-rail-track:focus-visible,.lv-formula button:focus-visible{outline:3px solid #c37a4a;outline-offset:3px}
+.lv-stories{background:#fff;padding:clamp(38px,6vw,78px) 20px;color:#20304f}
+.lv-stories-shell{max-width:1180px;margin:auto}
+.lv-stories h2,.lv-formula h2{font-size:clamp(30px,4vw,54px);line-height:1.08;letter-spacing:-.035em;font-weight:700;margin:12px 0}
+.lv-stories h2{color:#4667b4}
+.lv-stories-shell>p:not(.lv-home-kicker){max-width:72ch;line-height:1.6}
+.lv-rail-controls{display:flex;justify-content:flex-end;gap:8px;margin:14px 0}
+.lv-rail-controls button{display:grid;place-items:center;width:44px;height:44px;border:1px solid #cdd4e1;color:#294780;background:white;border-radius:50%}
+.lv-rail-controls button:disabled{opacity:.45}
+.lv-rail-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 16px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.lv-rail-item{flex:0 0 min(340px,82vw);scroll-snap-align:start;min-width:0}
+.lv-review-quote{background:#f3f5ed;border:1px solid #dce2d1;min-height:220px;padding:25px;display:flex;flex-direction:column;gap:14px;border-radius:8px}
+.lv-review-quote span,.lv-review-quote small{font-size:12px;line-height:1.5}
+.lv-review-quote p{font-size:22px;font-weight:600;line-height:1.3;color:#294780}
+.lv-review-card{display:block;width:100%;background:#f5f5f5;border:1px solid #e0e2e4;padding:8px;border-radius:8px}
+.lv-review-image{width:100%;height:360px;object-fit:contain}
+.lv-formula{background:#4667b4;color:white;padding:clamp(40px,7vw,80px) 20px}
+.lv-formula-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.lv-formula p{line-height:1.6}
+.lv-formula-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.lv-formula-tabs button{min-height:44px;padding:10px 15px;border:1px solid white;border-radius:24px;font-size:14px}
+.lv-formula-tabs button[aria-pressed=true]{background:white;color:#294780;font-weight:600}
+.lv-formula-detail{background:#f7f7f3;color:#20304f;padding:22px;min-height:138px;border-radius:6px}
+.lv-formula-detail h3{font-size:24px;font-weight:700;margin-bottom:8px;color:#294780}
+@media(max-width:767px){.lv-founder-hero{grid-template-columns:1fr}.lv-founder-photo{min-height:0;height:min(122vw,560px)}.lv-founder-photo img{object-position:center 44%}.lv-founder-copy{gap:16px;padding:26px 20px 32px}.lv-formula-inner{grid-template-columns:1fr;gap:24px}}
+@media(prefers-reduced-motion:reduce){.lv-rail-track{scroll-behavior:auto!important}}
+
+/* V4 product motion, mobile purchase bar and local-only media review. */
+.lv-shop-gallery{transition:background-color .28s ease}
+.lv-shop-gallery[data-flavor=limao]{background:#edf4e6}
+.lv-shop-gallery[data-flavor=abacaxi]{background:#fff6dc}
+.lv-shop-gallery[data-flavor=tangerina]{background:#fce9dc}
+.lv-shop-gallery[data-flavor=capsulas]{background:#fff}
+.lv-shop-gallery-pics picture{animation:lv-product-enter .32s ease both}
+@keyframes lv-product-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.lv-mobile-buy{display:none}
+.lv-private-notice{background:#eaeef5;padding:16px;text-align:center;color:#294780;font-weight:700}
+.lv-upload-label{display:flex;flex-direction:column;gap:8px;padding:16px;margin:18px 0;border:1px dashed #9baE52;border-radius:8px}
+.lv-upload-label input{max-width:100%}
+.lv-media-title{display:block;font-size:14px;font-weight:600;text-align:left;padding:12px;color:#294780}
+.lv-audio-tile{display:grid;place-items:center;height:180px;background:#4667b4;color:#fff;border-radius:5px}
+@media(max-width:767px){
+.lv-v4-home{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.lv-mobile-buy{display:flex;position:fixed;inset:auto 0 0;z-index:41;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #dce0e5;box-shadow:0 -4px 24px #20304f14}
+.lv-mobile-buy>div{display:flex;flex-direction:column;min-width:0}
+.lv-mobile-buy span{font-size:11px;color:#505969;line-height:1.3}
+.lv-mobile-buy strong{font-size:20px;color:#294780;font-weight:700}
+.lv-mobile-buy button{background:#4667b4;color:#fff;min-height:46px;padding:8px 16px;border-radius:4px;font-weight:700;max-width:50%;font-size:14px}
+.lv-mobile-buy button:disabled{background:#e2e5eb;color:#505969}
+.lv-v4-home>a[aria-label="Fale conosco pelo WhatsApp"]{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+.lv-v4-home>a[aria-label="Seja Afiliada LipoVitta"]{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
+}
+@media(prefers-reduced-motion:reduce){.lv-shop-gallery{transition:none}.lv-shop-gallery-pics picture{animation:none}}
+
+/* V5 / editorial direction. Scoped to the non-campaign homepage. */
+.lv-v4-home{--lv-v5-paper:#f8f6f0;--lv-v5-blue:#4667b4;--lv-v5-ink:#20304f;--lv-v5-olive:#9bae52;--lv-v5-display:"DM Serif Display",Georgia,serif}
+.lv-v5-nav-links{display:none}
+.lv-v5-nav-links a{color:#294780;font-size:14px;font-weight:500}
+.lv-v5-nav-links a:hover{text-decoration:underline;text-underline-offset:4px}
+.lv-v4-home :is(.lv-v5-hero h1,.lv-shop h2,.lv-stories h2,.lv-v5-formula h2,.lv-v5-universe h2){font-family:var(--lv-v5-display);font-weight:400;letter-spacing:-.025em;line-height:1.02}
+.lv-v5-hero{max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);min-height:600px}
+.lv-v5-hero .lv-founder-photo{position:relative;height:clamp(580px,56vw,780px);min-height:0}
+.lv-v5-hero .lv-founder-photo img{max-height:none;height:100%;object-position:50% 46%;object-fit:cover}
+.lv-v5-photo-signature{position:absolute;bottom:18px;left:20px;background:#fff;color:#294780;font-size:12px;padding:7px 12px}
+.lv-v5-hero .lv-founder-copy{padding:clamp(30px,6vw,104px);gap:24px}
+.lv-v5-hero h1{font-size:clamp(52px,6.4vw,94px);font-weight:400}
+.lv-v5-hero h1 em,.lv-v5-formula h2 em{font-style:normal;color:#f0f3d7}
+.lv-v5-hero .lv-founder-copy a{border-radius:3px;max-width:420px}
+.lv-v4-home .lv-shop{padding-block:clamp(50px,7vw,100px);background:var(--lv-v5-paper)}
+.lv-v4-home .lv-shop-heading h2{font-size:clamp(42px,5vw,68px)}
+.lv-v4-home .lv-shop-grid{border:0;background:white}
+.lv-v4-home .lv-shop-gallery{padding:0;gap:0;border:none;min-height:0;justify-content:flex-start}
+.lv-v4-home .lv-v5-gallery{height:auto;min-height:320px;aspect-ratio:4/5;align-items:center;gap:0;overflow:hidden}
+.lv-v4-home .lv-v5-gallery .lv-v5-packshot{display:block;width:100%;height:100%;object-fit:cover;animation:lv-product-enter .32s ease both}
+.lv-v4-home .lv-v5-gallery[data-selection=protocolo] .lv-v5-packshot{width:50%;height:auto;object-fit:contain}
+.lv-v4-home .lv-shop-gallery small{padding:10px 14px;background:white;width:100%}
+.lv-v4-home .lv-shop-info{padding:clamp(24px,4vw,58px)}
+.lv-v4-home .lv-shop-tabs button{border-radius:0;background:transparent;border-color:#d5dbe7}
+.lv-v4-home .lv-shop-tabs button[aria-pressed=true]{background:var(--lv-v5-blue);color:white}
+.lv-v4-home .lv-review-quote{border:0;border-radius:3px;background:var(--lv-v5-paper);min-height:230px}
+.lv-v4-home .lv-review-quote p{font-family:var(--lv-v5-display);font-size:27px;font-weight:400}
+.lv-v5-formula{padding:0;background:#4667b4}
+.lv-v5-formula .lv-formula-inner{max-width:none;gap:0;align-items:center}
+.lv-v5-formula-media{height:100%;min-height:480px;overflow:hidden}
+.lv-v5-formula-media img{width:100%;height:100%;object-fit:cover;display:block}
+.lv-v5-formula-copy{padding:clamp(28px,5vw,74px)}
+.lv-v5-formula h2{font-size:clamp(45px,5.6vw,76px);margin:12px 0 18px}
+.lv-v5-formula .lv-formula-tabs{margin-top:24px}
+.lv-v5-formula .lv-formula-detail{border-radius:3px;animation:lv-product-enter .3s ease both}
+.lv-v5-formula .lv-formula-detail .lv-home-kicker{color:#4667b4}
+.lv-v5-formula .lv-formula-note,.lv-v5-formula-note{font-size:12px;margin-top:14px;color:#fff;line-height:1.65}
+.lv-v5-universe{background:#f8f6f0;color:#20304f;padding:clamp(40px,6vw,80px) 20px}
+.lv-v5-universe-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}
+.lv-v5-universe h2{font-size:clamp(42px,5.5vw,76px);color:#4667b4;margin:14px 0 20px}
+.lv-v5-universe p{line-height:1.6}
+.lv-v5-universe-note{font-size:12px;color:#576275;margin:18px 0}
+.lv-v5-universe a{display:inline-flex;gap:24px;background:#4667b4;color:white;min-height:48px;align-items:center;padding:12px 20px;font-weight:600}
+.lv-v5-universe img{width:100%;height:clamp(350px,45vw,580px);object-fit:cover;object-position:50% 67%}
+.lv-v4-home :is(#a-marca,#historias,#por-tras-da-capsula,#universo-lipovitta){scroll-margin-top:90px}
+@media(min-width:900px){.lv-v5-nav-links{display:flex;gap:clamp(14px,2vw,32px)}}
+@media(max-width:767px){
+.lv-v5-hero{grid-template-columns:1fr;min-height:0}
+.lv-v5-hero .lv-founder-photo{height:clamp(340px,110vw,520px)}
+.lv-v5-hero .lv-founder-photo img{object-position:center 46%}
+.lv-v5-hero .lv-founder-copy{padding:32px 22px 38px;gap:18px}
+.lv-v5-hero h1{font-size:clamp(46px,12vw,60px)}
+.lv-v4-home .lv-v5-gallery{min-height:0;aspect-ratio:4/4.4}
+.lv-v4-home .lv-shop-gallery{padding:0}
+.lv-v5-formula .lv-formula-inner,.lv-v5-universe-inner{grid-template-columns:1fr}
+.lv-v5-formula-media{min-height:0;max-height:420px}
+.lv-v5-formula-media img{max-height:420px;object-fit:cover}
+.lv-v5-universe img{height:420px}
+}
+@media(prefers-reduced-motion:reduce){.lv-v4-home .lv-v5-packshot,.lv-v5-formula .lv-formula-detail{animation:none}}
