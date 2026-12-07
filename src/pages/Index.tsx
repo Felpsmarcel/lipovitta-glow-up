@@ -1,11 +1,13 @@
 import claraPreBlack from "@/assets/clara-foto.jpg";
 import claraVideo from "@/assets/clara-hero.mp4.asset.json";
+import { assetUrl } from "@/lib/assetUrl";
 import { SEOHead } from "@/components/SEOHead";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import RoutineSection from "@/components/RoutineSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import FormulaStory from "@/components/home/FormulaStory";
+import UniverseSection from "@/components/home/UniverseSection";
 import PrivateMediaReview from "@/components/home/PrivateMediaReview";
 import BenefitsSection from "@/components/BenefitsSection";
 import CTABanner from "@/components/CTABanner";
@@ -43,7 +45,7 @@ const Index = () => {
           ogType="product"
           canonicalUrl="https://lipovitta.site/"
         />
-      <Navbar />
+      <Navbar editorial={!live} />
       <main>
         {/* Hero: versão comercial Pré-Black após a abertura; hero padrão antes */}
         {live ? (
@@ -66,10 +68,10 @@ const Index = () => {
         </div></section>}
 
         {!live && (
-          <section aria-labelledby="lv-clara-title" className="bg-[#F7F5F1] py-12 md:py-20">
+          <section id="a-marca" aria-labelledby="lv-clara-title" className="bg-[#F7F5F1] py-12 md:py-20">
             <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
               <div className="mx-auto w-full max-w-[340px] overflow-hidden bg-[#4667B4]">
-                <video src={claraVideo.url} poster={claraPreBlack} controls playsInline preload="none"
+                <video src={assetUrl(claraVideo.url)} poster={claraPreBlack} controls playsInline preload="none"
                   aria-label="Conheça Clara Caldas" className="aspect-[4/5] w-full object-cover" />
               </div>
               <div>
@@ -90,16 +92,16 @@ const Index = () => {
 
         {/* → Benefits: AZUL */}
         <SectionSwoosh direction="white-to-blue" />
-        <BenefitsSection />
+        {live && <BenefitsSection />}
 
         {/* → CTA: branco/soft */}
         <SectionSwoosh direction="blue-to-white" />
-        <CTABanner location="banner_beneficios" eyebrow="Quer sentir isso na sua rotina?" label="VER A CÁPSULA LIPOVITTA" />
+        <CTABanner location="banner_beneficios" eyebrow="Conheça as opções LipoVitta" label="VER A CÁPSULA LIPOVITTA" />
 
 
         {/* → ForWho: AZUL */}
         <SectionSwoosh direction="white-to-blue" />
-        <ForWhoSection />
+        {live && <ForWhoSection />}
 
         {/* → HowToUse: branco */}
         <SectionSwoosh direction="blue-to-white" />
@@ -107,11 +109,11 @@ const Index = () => {
 
         {/* → Ingredients: AZUL */}
         <SectionSwoosh direction="white-to-blue" />
-        <IngredientsSection />
+        {live && <IngredientsSection />}
 
         {/* → CTA: branco/soft */}
         <SectionSwoosh direction="blue-to-white" />
-        <CTABanner location="banner_ingredientes" eyebrow="Ingredientes escolhidos com critério. Rotina simples." label="ESCOLHER MEU KIT" />
+        <CTABanner location="banner_ingredientes" eyebrow="Escolha seu produto ou kit." label="ESCOLHER MEU KIT" />
 
 
         {/* → FAQ: AZUL */}
@@ -121,6 +123,7 @@ const Index = () => {
         {/* → TrustBar: branco */}
         <SectionSwoosh direction="blue-to-white" />
         <TrustBar />
+        {!live && <UniverseSection />}
       </main>
 
       {/* → Footer: AZUL */}

@@ -1,4 +1,9 @@
 import "./home/home-experience.css";
+import campaignCaps from "@/assets/v5/caps.webp";
+import campaignLime from "@/assets/v5/lime.webp";
+import campaignPine from "@/assets/v5/pine.webp";
+import campaignTan from "@/assets/v5/tan.webp";
+
 import { Button } from "@/components/ui/button";
 import { isCatalogItemAvailable } from "@/config/catalogAvailability";
 import CouponBadge from "@/components/pre-black/CouponBadge";
@@ -233,9 +238,9 @@ const OfferSection = ({ experience = false }: { experience?: boolean }) => {
           </div>
           <div className="lv-shop-grid">
             <div className="lv-shop-gallery" data-flavor={needsFlavor ? shot.id : "capsulas"}>
-              <div className="lv-shop-gallery-pics">
-                {selectedProduct !== "shot-matinal" && <ResponsiveImage picture={capsulasImg} alt="LipoVitta Cápsulas" sizes="(min-width: 768px) 340px, 80vw" />}
-                {needsFlavor && <ResponsiveImage key={shot.id} picture={shot.picture} alt={"Shot Matinal sabor " + shot.label} sizes="(min-width: 768px) 300px, 80vw" />}
+              <div className="lv-shop-gallery-pics lv-v5-gallery" data-selection={selectedProduct}>
+                {selectedProduct !== "shot-matinal" && <img className="lv-v5-packshot" src={campaignCaps} alt="LipoVitta Cápsulas — composição comercial" loading="lazy" decoding="async" />}
+                {needsFlavor && <img key={shot.id} className="lv-v5-packshot" src={shot.id === "limao" ? campaignLime : shot.id === "tangerina" ? campaignTan : campaignPine} alt={"Shot Matinal sabor " + shot.label} loading="lazy" decoding="async" />}
               </div>
               <small>{needsFlavor && !flavor ? "Imagem ilustrativa do sabor Abacaxi. Escolha seu sabor ao lado." : title + (needsFlavor ? " · " + shot.label : "")}</small>
             </div>
