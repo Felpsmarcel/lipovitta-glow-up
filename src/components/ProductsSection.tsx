@@ -3,7 +3,7 @@ import { isCatalogItemAvailable } from "@/config/catalogAvailability";
 import { Check } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
-import { useGiftFlow, type SelectedKit } from "@/context/GiftFlowContext";
+import { type SelectedKit } from "@/context/GiftFlowContext";
 import { trackCtaClick } from "@/lib/tracking";
 import IngredientsAccordion, { NutritionAccordion } from "@/components/IngredientsAccordion";
 import { PRODUCT_INGREDIENTS } from "@/data/productIngredients";
@@ -71,7 +71,7 @@ const complementos: Complemento[] = [
         </span>
         <div className="relative rounded-xl bg-gradient-to-br from-[#F5F7FA] to-[#E8ECF1] h-44 flex items-center justify-center mb-4 overflow-hidden">
           <span className="absolute top-2 left-2 z-10 bg-[#9BAE52] text-white text-[11px] font-bold uppercase tracking-wide px-3 py-1 rounded-full shadow-md">
-            Esgotado
+            Disponível
           </span>
           <ResponsiveImage
             picture={shotRushImg}
@@ -109,10 +109,10 @@ const complementos: Complemento[] = [
         <ProductPrice />
 
         <Button disabled={!isCatalogItemAvailable(kit.id)} onClick={onBuy} variant="secondary" className="mt-auto w-full">
-          ESGOTADO
+          COMPRAR SHOT RUSH
         </Button>
         <p className="text-[11px] text-[#5F5F5F] text-center mt-2">
-          Shot Rush sem estoque. Pedidos indisponíveis.
+          Sabor Frutas Vermelhas.
         </p>
       </article>
     ),
@@ -132,10 +132,9 @@ const complementos: Complemento[] = [
 
 const ProductsSection = () => {
   const sectionRef = useScrollAnimation();
-  const { selectKit } = useGiftFlow();
   const { phase } = usePreBlackCampaign();
   const promoKit = { ...KIT_SHOT_RUSH, value: getCampaignPrice("shot-rush", phase).value };
-  const visiveis = complementos.filter((p) => p.id !== "gummy");
+  const visiveis = complementos.filter((p) => p.id !== "gummy" && p.inStock);
 
   if (visiveis.length === 0) return null;
 
@@ -152,7 +151,7 @@ const ProductsSection = () => {
             Shot Rush para sua rotina
           </h2>
           <p className="font-sans font-normal text-base sm:text-lg text-[#444] mb-3">
-            Shot Rush está esgotado. Cápsulas e Shot Matinal continuam disponíveis.
+            Shot Rush Pré-Treino sabor Frutas Vermelhas.
           </p>
           <p className="font-sans font-normal text-sm text-[#666]">
             Frete grátis em compras a partir de R$400,00.
@@ -171,7 +170,8 @@ const ProductsSection = () => {
           {visiveis.map((p) =>
             p.render(() => {
               if (!isCatalogItemAvailable(p.id)) return;
-              trackCtaClick({
+              const { url } = trackCtaClick({
+                checkoutUrl: promoKit.checkoutUrl,
                 location: "complemento_shot_rush",
                 label: "COMPRAR SHOT RUSH",
                 productName: KIT_SHOT_RUSH.name,
@@ -179,7 +179,7 @@ const ProductsSection = () => {
                 value: promoKit.value,
                 eventName: "InitiateCheckout",
               });
-              selectKit(promoKit);
+              window.open(url ?? promoKit.checkoutUrl, "_blank", "noopener");
             }, promoKit)
           )}
         </div>

@@ -9,10 +9,15 @@ const wrapper = ({ children }: { children: React.ReactNode }) => <MemoryRouter><
 afterEach(cleanup);
 
 describe("selection stock gate", () => {
-  it.each(["shot-rush", "kit-rush", "kit-completo"])("rejects %s before the gift/checkout step", (id) => {
+  it.each(["kit-rush", "kit-completo"])("rejects %s before the gift/checkout step", (id) => {
     const { result } = renderHook(useGiftFlow, { wrapper });
     act(() => result.current.selectKit({ id, name: id, productCount: 1, checkoutUrl: "https://example.com", value: 225 }));
     expect(result.current.selectedKit).toBeNull();
+  });
+  it("accepts the restocked Shot Rush on alternate selection paths", () => {
+    const { result } = renderHook(useGiftFlow, { wrapper });
+    act(() => result.current.selectKit({ id: "shot-rush", name: "Shot Rush", productCount: 1, checkoutUrl: "https://seguro.lipovitta.site/b/9LRFVAL976CC", value: 225 }));
+    expect(result.current.selectedKit).toMatchObject({ id: "shot-rush", value: 225 });
   });
   it("preserves an available Protocolo selection when an unavailable kit is attempted", () => {
     const { result } = renderHook(useGiftFlow, { wrapper });

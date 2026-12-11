@@ -10,6 +10,7 @@ import ForWhoSection from "@/components/ForWhoSection";
 import HowToUseSection from "@/components/HowToUseSection";
 import IngredientsSection from "@/components/IngredientsSection";
 import OfferSection from "@/components/OfferSection";
+import ProductsSection from "@/components/ProductsSection";
 import FAQSection from "@/components/FAQSection";
 import SectionSwoosh from "@/components/SectionSwoosh";
 import TrustBar from "@/components/TrustBar";
@@ -52,6 +53,7 @@ const Index = () => {
         )}
 
         {live && <OfferSection />}
+        {live && <ProductsSection />}
 
         {live && <section className="pb-clara" aria-labelledby="pb-clara-title"><div className="pb-clara-inner">
           <img src={claraPreBlack} alt="Clara Caldas com as Cápsulas LipoVitta" width="900" height="1600" loading="lazy" />
@@ -91,6 +93,7 @@ const Index = () => {
 
         {/* Offer: light grey */}
         {!live && <OfferSection />}
+        {!live && <ProductsSection />}
 
         {/* → FAQ: AZUL */}
         <SectionSwoosh direction="white-to-blue" />

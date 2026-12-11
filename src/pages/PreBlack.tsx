@@ -4,6 +4,7 @@ import SEOHead from "@/components/SEOHead";
 import PreBlackCountdown from "@/components/pre-black/PreBlackCountdown";
 import PreBlackLiveHero from "@/components/pre-black/PreBlackLiveHero";
 import OfferSection from "@/components/OfferSection";
+import ProductsSection from "@/components/ProductsSection";
 import { GiftFlowProvider } from "@/context/GiftFlowContext";
 import { PRE_BLACK_CONFIG } from "@/config/preBlack";
 import { usePreBlackMotion } from "@/hooks/usePreBlackMotion";
@@ -78,6 +79,7 @@ function LiveContent() {
       <div id="ofertas" className="pb-live-offers">
         <GiftFlowProvider>
           <OfferSection />
+          <ProductsSection />
         </GiftFlowProvider>
       </div>
     </>
