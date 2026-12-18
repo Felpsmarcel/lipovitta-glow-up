@@ -9,23 +9,23 @@ import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 const faqs = [
   {
     q: "Qual a diferença entre Shot Matinal e Cápsula LipoVitta?",
-    a: "O Shot Matinal foi pensado para o início do dia, com foco em inchaço matinal, intestino e disposição. A Cápsula LipoVitta é a fórmula principal da rotina, com suporte diário à circulação, inflamação e aparência da celulite.",
+    a: "O Shot Matinal é uma bebida em pó, disponível em diferentes sabores. A Cápsula LipoVitta reúne os compostos apresentados na seção de ingredientes. Consulte os rótulos para composição e modo de uso.",
   },
   {
     q: "Preciso comprar os dois?",
-    a: "Você pode começar por um produto individual. Mas o Protocolo Completo é o mais escolhido porque combina o cuidado da manhã com o suporte diário da Cápsula.",
+    a: "Você pode começar por um produto individual. O Protocolo Completo reúne o Shot Matinal e as Cápsulas em uma mesma compra.",
   },
   {
     q: "Tenho diagnóstico de lipedema. Posso usar?",
-    a: "O LipoVitta foi pensado para mulheres que convivem com sinais associados ao lipedema. Se você tem diagnóstico, faz uso de medicamentos ou possui condição específica, recomendamos conversar com seu profissional de saúde.",
+    a: "Se você tem diagnóstico de lipedema, usa medicamentos ou possui condição específica, converse com seu profissional de saúde antes de usar. O produto não se destina a diagnosticar, tratar, curar ou prevenir doenças.",
   },
   {
     q: "Serve para quem suspeita de lipedema?",
-    a: "O produto pode apoiar uma rotina de cuidado, mas não substitui diagnóstico ou acompanhamento profissional. Se você sente pernas pesadas, inchaço recorrente e celulite dolorosa, vale buscar avaliação especializada.",
+    a: "O LipoVitta não substitui avaliação, diagnóstico ou acompanhamento profissional. Em caso de sintomas ou dúvidas sobre lipedema, procure um profissional de saúde.",
   },
   {
-    q: "Em quanto tempo posso perceber diferença?",
-    a: "A experiência varia de pessoa para pessoa. Muitas mulheres relatam percepção de mais leveza e melhora na rotina com o uso contínuo, especialmente após algumas semanas de constância.",
+    q: "Como devo usar o LipoVitta?",
+    a: "Siga o modo de uso e as informações apresentadas no rótulo de cada produto. Em caso de dúvidas ou condição de saúde específica, consulte um profissional de saúde.",
   },
   {
     q: "Tem glúten ou açúcar?",

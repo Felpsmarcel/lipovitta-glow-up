@@ -33,10 +33,10 @@ const Index = () => {
     <div className={`min-h-screen bg-background${live ? " lipovitta-campaign" : ""}`}>
       <PreBlackDemoNotice />
         <SEOHead
-          title={live ? "Pré Black LipoVitta — 30% OFF com o cupom BLACKLIPOVITTA" : "LipoVitta — Suplemento Natural para Lipedema"}
+          title={live ? "Pré Black LipoVitta — 30% OFF com o cupom BLACKLIPOVITTA" : "Cápsulas e Shot Matinal para sua rotina"}
           description={live
             ? "A Pré Black LipoVitta começou: use o cupom BLACKLIPOVITTA no checkout e ganhe 30% OFF em todos os produtos."
-            : "LipoVitta: suplemento natural com Curcumina, Dimpless® e Resveratrol para a rotina de cuidado diário. Frete grátis a partir de R$400."}
+            : "Conheça as Cápsulas e o Shot Matinal LipoVitta: composição, sabores e informações para a sua rotina. Frete grátis a partir de R$400."}
           keywords="comprar LipoVitta, LipoVitta preço, LipoVitta onde comprar"
           ogType="product"
           canonicalUrl="https://lipovitta.site/"
@@ -72,7 +72,7 @@ const Index = () => {
 
         {/* → CTA: branco/soft */}
         <SectionSwoosh direction="blue-to-white" />
-        <CTABanner location="banner_beneficios" eyebrow="Quer sentir isso na sua rotina?" label="VER A CÁPSULA LIPOVITTA" />
+        <CTABanner location="banner_beneficios" eyebrow="Quer conhecer a LipoVitta?" label="VER A CÁPSULA LIPOVITTA" />
 
 
         {/* → ForWho: AZUL */}

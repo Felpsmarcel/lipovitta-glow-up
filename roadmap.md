@@ -1,5 +1,10 @@
 # Lipolovers
 
+## Ajustes de comunicação e prova social
+- [x] Remover título de suplemento para lipedema, promessas de tratamento/controle e alegações sobre celulite, inflamação, dor, inchaço e queima de gordura nas seções públicas e no SEO.
+- [x] Retirar contagens de clientes não comprovadas e substituir artes de resultado por relatos reais sobre sabor, sem alterar embalagens, preços ou checkout.
+- [x] Validar compilação, lint dos arquivos alterados e navegador em 1280/390 px; sem publicação. Dois testes antigos da Pré Black seguem fora deste escopo por esperarem preços promocionais anteriores.
+
 ## Estoque Rush
 - [x] Reativar apenas Shot Rush avulso na home e na experiência comercial `/pre-black`, com checkout direto rastreado e preço atual R$225; kits continuam ocultos/bloqueados e brindes desativados. Onze testes, lint, revisão e navegador 1440/390 aprovados; sem pedido real e sem publicar.
 - [x] Marcar Rush e kits que o incluem como esgotados, bloquear seleção e destacar Protocolo disponível.

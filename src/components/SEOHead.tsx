@@ -12,7 +12,7 @@ interface SEOHeadProps {
 export const SEOHead = ({
   title,
   description,
-  keywords = "lipedema, tratamento lipedema, suplemento lipedema, LipoVitta, lipovita, edema nas pernas, gordura localizada",
+  keywords = "LipoVitta, Cápsulas LipoVitta, Shot Matinal, autocuidado, rotina de bem-estar",
   ogImage = "https://cdn.abacus.ai/images/4b9c67ed-695b-4262-881c-483c94f51e98.png",
   ogType = "website",
   canonicalUrl,

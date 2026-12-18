@@ -3,11 +3,11 @@ import claraFoto from "@/assets/clara-foto.jpg";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const items = [
-  "Mulheres que convivem com lipedema",
-  "Quem sofre com inchaço e retenção de líquidos",
-  "Quem sente peso e desconforto nas pernas",
-  "Mulheres inseguras com a aparência da celulite",
-  "Quem já tentou de tudo e quer uma solução natural",
+  "Mulheres que valorizam uma rotina de autocuidado",
+  "Quem quer conhecer a composição dos produtos",
+  "Quem busca opções para o ritual da manhã",
+  "Mulheres que gostam de cuidar da aparência da pele",
+  "Quem prefere informações claras antes de comprar",
 ];
 
 const ForWhoSection = () => {

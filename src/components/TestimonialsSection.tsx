@@ -1,123 +1,50 @@
-import { useState, useEffect, useRef } from "react";
+import { Quote } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
-import desinchar from "@/assets/testimonials/desinchar.jpg?w=480;960&format=avif;webp;jpg&as=picture";
-import pesoPernas from "@/assets/testimonials/peso-pernas.jpg?w=480;960&format=avif;webp;jpg&as=picture";
-import inflamacaoAsset from "@/assets/testimonials/inflamacao.png.asset.json";
-import { assetUrl } from "@/lib/assetUrl";
-const inflamacao = assetUrl(inflamacaoAsset.url);
-import corpoPedindoAjuda from "@/assets/testimonials/corpo-pedindo-ajuda.jpg?w=480;960&format=avif;webp;jpg&as=picture";
-import peleMelhora from "@/assets/testimonials/pele-melhora.jpg?w=480;960&format=avif;webp;jpg&as=picture";
-import naoEraEsforco from "@/assets/testimonials/nao-era-esforco.jpg?w=480;960&format=avif;webp;jpg&as=picture";
 
-
-function useAnimatedCounter(target: number, duration = 2000) {
-  const [count, setCount] = useState(0);
-  const [hasAnimated, setHasAnimated] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasAnimated) {
-          setHasAnimated(true);
-          const start = performance.now();
-          const animate = (now: number) => {
-            const elapsed = now - start;
-            const progress = Math.min(elapsed / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            setCount(Math.floor(eased * target));
-            if (progress < 1) requestAnimationFrame(animate);
-          };
-          requestAnimationFrame(animate);
-        }
-      },
-      { threshold: 0.5 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [hasAnimated, target, duration]);
-
-  return { count, ref };
-}
-
-type TestimonialItem =
-  | { kind: "picture"; picture: typeof desinchar; alt: string }
-  | { kind: "url"; url: string; alt: string };
-
-const testimonials: TestimonialItem[] = [
-  { kind: "picture", picture: desinchar, alt: "Você começa a desinchar de verdade — depoimento visual LipoVitta" },
-  { kind: "picture", picture: pesoPernas, alt: "A sensação de peso nas pernas diminui — depoimento visual LipoVitta" },
-  { kind: "url", url: inflamacao, alt: "A inflamação do corpo começa a reduzir — depoimento visual LipoVitta" },
-  { kind: "picture", picture: corpoPedindoAjuda, alt: "Não era só inchaço, era seu corpo pedindo ajuda — depoimento LipoVitta" },
-  { kind: "picture", picture: peleMelhora, alt: "A aparência da pele melhora — depoimento visual LipoVitta" },
-  { kind: "picture", picture: naoEraEsforco, alt: "Não era falta de esforço — depoimento visual LipoVitta" },
+const testimonials = [
+  {
+    name: "Julianna B.",
+    quote: "Ontem chegou meu Shot Matinal e o Shot Rush! Estou maravilhada com o sabor! Eu amo frutas cítricas.",
+  },
+  {
+    name: "Patricia L.",
+    quote: "Comprei super desacreditada e fiquei impressionada com o sabor. Pela primeira vez usando um shot e achando saboroso.",
+  },
 ];
 
 export default function TestimonialsSection() {
-  const { count, ref: counterRef } = useAnimatedCounter(1000);
   const sectionRef = useScrollAnimation();
 
   return (
     <section ref={sectionRef} className="bg-white py-12 md:py-16 px-4">
       <div className="max-w-6xl mx-auto">
-        {/* Title */}
         <h2 data-animate className="font-display text-3xl md:text-4xl lg:text-5xl font-medium text-lipovitta-blue-dark text-center">
           O que nossas clientes dizem
         </h2>
         <div className="mx-auto mt-4 h-[3px] w-20 rounded-full bg-gradient-to-r from-lipovitta-blue-medium to-lipovitta-green" />
         <p data-animate className="font-display italic text-center text-lg md:text-xl mt-4 mb-10" style={{ color: "#8FAE82" }}>
-          Prints reais. Resultados reais.
+          Relatos reais sobre sabor e experiência com os produtos.
         </p>
 
-        {/* Mosaico de depoimentos — imagens inteiras, sem corte */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4 items-start">
-          {testimonials.map((t, i) => {
-            const rotations = [
-              "rotate-[-0.4deg]",
-              "rotate-[0.5deg]",
-              "rotate-[-0.3deg]",
-              "rotate-[0.4deg]",
-              "rotate-[-0.5deg]",
-              "rotate-[0.3deg]",
-            ];
-            const className = "w-full h-auto rounded-2xl shadow-sm";
-            const wrapperClass = `${rotations[i]} ${i % 3 === 1 ? "lg:translate-y-4" : ""}`;
-            if (t.kind === "url") {
-              return (
-                <div key={i} className={wrapperClass}>
-                  <img src={t.url} alt={t.alt} loading="lazy" decoding="async" className={className} />
-                </div>
-              );
-            }
-            return (
-              <div key={i} className={wrapperClass}>
-                <ResponsiveImage
-                  picture={t.picture}
-                  alt={t.alt}
-                  loading="lazy"
-                  sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
-                  className={className}
-                />
-              </div>
-            );
-          })}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 max-w-4xl mx-auto">
+          {testimonials.map((testimonial) => (
+            <figure
+              data-animate
+              key={testimonial.name}
+              className="relative h-full rounded-2xl border border-[#E8ECF1] bg-[#F8FAFD] p-6 md:p-8 shadow-[0_8px_30px_rgba(70,103,180,0.07)]"
+            >
+              <div className="absolute left-0 top-0 h-1 w-full rounded-t-2xl bg-gradient-to-r from-[#4667B4] to-[#9BAE52]" aria-hidden="true" />
+              <Quote size={30} color="#9BAE52" aria-hidden="true" className="mb-5" />
+              <blockquote className="font-sans text-base md:text-lg leading-relaxed text-[#333]">
+                “{testimonial.quote}”
+              </blockquote>
+              <figcaption className="mt-6 font-sans text-sm font-semibold text-[#4667B4]">
+                — {testimonial.name}
+                <span className="mt-1 block text-xs font-normal text-[#666]">Relato sobre o sabor</span>
+              </figcaption>
+            </figure>
+          ))}
         </div>
-
-
-
-        {/* Animated counter */}
-        <div ref={counterRef} className="text-center mt-14">
-          <p className="font-sans font-normal text-base md:text-lg text-lipovitta-text">
-            <span className="font-sans text-3xl md:text-4xl font-semibold text-lipovitta-green">
-              Mais de {count.toLocaleString("pt-BR")}
-            </span>{" "}
-            mulheres já usam LipoVitta na rotina.
-          </p>
-        </div>
-
       </div>
     </section>
   );

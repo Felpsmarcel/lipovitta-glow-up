@@ -345,7 +345,7 @@ const OfferSection = () => {
               LipoVitta Cápsulas
             </h3>
             <p className="font-sans font-normal text-[#555] text-base mb-4">
-              A fórmula principal da rotina LipoVitta. Apoia o cuidado diário com circulação, sensação de pernas pesadas e bem-estar.
+              A fórmula principal da rotina LipoVitta. Conheça os ingredientes, as dosagens e o modo de uso das cápsulas.
             </p>
             <ul className="space-y-2 mb-5">
               {["Contém Dimpless® patenteado", "Frete grátis a partir de R$400", "Garantia de 30 dias"].map((b) => (
@@ -411,7 +411,7 @@ const OfferSection = () => {
               Shot Matinal LipoVitta
             </h3>
             <p className="font-sans font-normal text-[#555] text-sm mb-4">
-              Apoia o início da manhã com cuidado para inchaço matinal, intestino e disposição. Pensado para combinar com a Cápsula LipoVitta.
+              Uma opção para compor o início da manhã, com sabores para diferentes preferências. Pode ser combinada com a Cápsula LipoVitta.
             </p>
             <ul className="space-y-2 mb-5">
               {["Suporte para a manhã", "Sabor agradável", "Fácil de incluir na rotina"].map((b) => (

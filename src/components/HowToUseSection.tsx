@@ -1,10 +1,10 @@
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const steps = [
-  { title: "Autocuidado", description: "Comece o dia cuidando de você: atividade física, descanso e equilíbrio ajudam a aliviar o lipedema." },
-  { title: "Pós-café da manhã", description: "Tome 1 cápsula de LipoVitta após o café com bastante água para efeito anti-inflamatório e antioxidante." },
-  { title: "Alívio progressivo", description: "Com uso contínuo, você percebe melhora no aspecto da celulite, inchaço e peso." },
-  { title: "Constância", description: "Faça do LipoVitta parte da sua rotina. Dieta equilibrada e atividade física ajudam nos resultados percebidos." },
+  { title: "Autocuidado", description: "Comece o dia cuidando de você: atividade física, descanso e equilíbrio fazem parte de uma rotina de bem-estar." },
+  { title: "Pós-café da manhã", description: "Tome 1 cápsula de LipoVitta após o café, com bastante água, seguindo a orientação de uso do rótulo." },
+  { title: "Constância", description: "Inclua o produto em uma rotina possível para você, sempre conforme as orientações de uso." },
+  { title: "Escolhas equilibradas", description: "Alimentação equilibrada, atividade física e descanso complementam seus hábitos de autocuidado." },
 ];
 
 const HowToUseSection = () => {

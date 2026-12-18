@@ -2,12 +2,12 @@ import { Footprints, Droplets, Zap, Heart, Activity, Shield } from "lucide-react
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const benefits = [
-  { icon: Footprints, title: "Menos Celulite", description: "Ativos que melhoram a circulação deixam suas pernas mais leves e com menos celulite." },
-  { icon: Droplets, title: "Redução do Inchaço", description: "Ajuda a reduzir o acúmulo de líquidos, deixando o corpo mais equilibrado e leve." },
-  { icon: Zap, title: "Mais Energia", description: "Menos desconforto e mais vitalidade para viver melhor no dia a dia." },
-  { icon: Heart, title: "Bem-Estar e Confiança", description: "Cuidar de dentro para fora aumenta a autoestima diante do espelho." },
-  { icon: Activity, title: "Apoio à Circulação", description: "Ingredientes selecionados proporcionam mais conforto e menos dor nas pernas." },
-  { icon: Shield, title: "Proteção Celular", description: "Antioxidantes combatem radicais livres, protegendo suas células." },
+  { icon: Footprints, title: "Cuidado com a Pele", description: "Uma rotina que inclui atenção à pele e momentos de autocuidado diário." },
+  { icon: Droplets, title: "Rotina Matinal", description: "Shot Matinal em diferentes sabores para compor o começo do seu dia." },
+  { icon: Zap, title: "Escolhas para sua Rotina", description: "Cápsulas e Shot Matinal podem ser escolhidos individualmente ou no Protocolo Completo." },
+  { icon: Heart, title: "Bem-Estar e Confiança", description: "Um convite para reservar momentos de cuidado e valorizar sua rotina." },
+  { icon: Activity, title: "Ingredientes Selecionados", description: "Fórmula com Curcumina, Quercetina, Dimpless® e Trans-Resveratrol." },
+  { icon: Shield, title: "Informação com Clareza", description: "Dosagens e informações nutricionais apresentadas para você consultar antes da compra." },
 ];
 
 const BenefitsSection = () => {
@@ -17,7 +17,7 @@ const BenefitsSection = () => {
     <div className="max-w-6xl mx-auto">
       <div className="text-center mb-10" data-animate>
         <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-medium mb-4 text-white">
-          6 benefícios que você sente no corpo
+          6 motivos para conhecer a LipoVitta
         </h2>
         <div className="w-20 h-[3px] mx-auto rounded-full" style={{ background: "linear-gradient(90deg, #FFFFFF, #9BAE52)" }} />
       </div>

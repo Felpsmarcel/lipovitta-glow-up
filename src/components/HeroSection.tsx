@@ -52,8 +52,8 @@ const HeroSection = () => {
             </span>
 
             <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-[3.75rem] font-extrabold leading-[1.05] text-foreground mb-5 md:mb-6">
-              Lipedema não tem cura. Mas tem{" "}
-              <span className="text-gradient-brand">controle</span> — e eu aprendi isso na pele.
+              Lipedema faz parte da minha história. O{" "}
+              <span className="text-gradient-brand">cuidado diário</span> faz parte da minha rotina.
             </h1>
 
             <p className="font-sans font-normal text-base sm:text-lg text-foreground/80 mb-4 max-w-xl mx-auto lg:mx-0 leading-relaxed">
@@ -61,7 +61,7 @@ const HeroSection = () => {
             </p>
 
             <p className="font-quote text-lg sm:text-xl mb-6 max-w-xl mx-auto lg:mx-0 text-accent">
-              "Lipedema não tem cura, mas tem controle."
+              "Autocuidado é construir uma rotina possível, todos os dias."
             </p>
 
 
@@ -78,7 +78,7 @@ const HeroSection = () => {
 
 
             <div className="flex flex-wrap justify-center lg:justify-start gap-2 sm:gap-3">
-              {["100% Natural", "Sem Glúten", "+2.000 mulheres"].map((badge) => (
+              {["100% Natural", "Sem Glúten", "Cuidado diário"].map((badge) => (
                 <span
                   key={badge}
                   className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-foreground/80 font-medium bg-muted rounded-full px-3 py-1.5"

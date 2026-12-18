@@ -39,7 +39,7 @@ const ExitIntentPopup = () => {
           Antes de sair, leve um guia gratuito 🎁
         </h3>
         <p className="text-sm mb-6" style={{ color: "#555" }}>
-          Baixe grátis o Guia: <strong>5 Hábitos para Aliviar o Lipedema</strong>
+          Baixe grátis o Guia: <strong>5 Hábitos para uma Rotina de Autocuidado</strong>
         </p>
 
         <form

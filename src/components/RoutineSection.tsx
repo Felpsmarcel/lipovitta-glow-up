@@ -3,12 +3,12 @@ import { Check, Instagram, Play } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const checkItems = [
-  "Inchaço reduzido",
-  "Combate a Celulite",
-  "Pernas mais leves",
-  "Menos dor",
-  "Pele com melhor aparência",
-  "Mais disposição no dia a dia",
+  "Compostos selecionados",
+  "Cuidado com a pele",
+  "Rotina de bem-estar",
+  "Autocuidado diário",
+  "Constância nos seus hábitos",
+  "Uso simples na rotina",
 ];
 
 const RoutineSection = () => {

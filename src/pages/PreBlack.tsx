@@ -44,7 +44,7 @@ function TeaserContent() {
           <div className="pb-hero-copy">
             <p className="pb-eyebrow" data-pb-motion="hero" data-pb-order="0">PRÉ BLACK LIPOVITTA <span>{PRE_BLACK_CONFIG.eyebrowDateLabel}</span></p>
             <h1 data-pb-motion="hero" data-pb-order="1">A Pré Black LipoVitta está chegando <span className="pb-offer-intro">em todos os produtos</span><span className="pb-discount">30<span>%<small>OFF</small></span></span></h1>
-            <p className="pb-hero-description" data-pb-motion="hero" data-pb-order="2">Na nossa pré black, você vai conhecer o sistema LipoVitta, para cuidar do corpo, reduzir a aparência da celulite e elevar sua autoestima, com até 3x sem juros e ofertas exclusivas.</p>
+            <p className="pb-hero-description" data-pb-motion="hero" data-pb-order="2">Na nossa Pré Black, conheça as Cápsulas e o Shot Matinal LipoVitta, com diferentes opções para a sua rotina, até 3x sem juros e ofertas exclusivas.</p>
           </div>
           <div className="pb-hero-photo" data-pb-motion="photo">
             <img src={kitUrl} alt="Linha LipoVitta com Cápsulas, três sabores de Shot Matinal e Shot Rush" width="1600" height="900" fetchPriority="high" />

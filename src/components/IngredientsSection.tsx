@@ -8,12 +8,12 @@ import capsulasImg from "@/assets/capsulas-lipovitta.png?w=200;400;600&format=av
 
 
 const ingredients = [
-  { name: "Cafeína", dose: "80mg", max: 130, description: "Estimula metabolismo, queima de gordura, melhora circulação." },
-  { name: "Curcumina", dose: "130mg", max: 130, description: "Anti-inflamatório natural, reduz dores, melhora circulação." },
-  { name: "Quercetina", dose: "100mg", max: 130, description: "Antioxidante, proteção celular, equilíbrio imunológico." },
-  { name: "Dimpless®", dose: "5mg", max: 130, description: "SOD do melão Cantaloupe, firmeza da pele, reduz celulite.", badge: "PATENTEADO" },
-  { name: "Trans-Resveratrol", dose: "20mg", max: 130, description: "Antioxidante, saúde vascular, potencializa outros compostos." },
-  { name: "Opuntia fícus", dose: "50mg", max: 130, description: "Auxilia na retenção de líquidos e saciedade." },
+  { name: "Cafeína", dose: "80mg", max: 130, description: "Composto incluído na fórmula das Cápsulas LipoVitta." },
+  { name: "Curcumina", dose: "130mg", max: 130, description: "Composto derivado da cúrcuma, presente na fórmula." },
+  { name: "Quercetina", dose: "100mg", max: 130, description: "Flavonoide presente na composição das Cápsulas." },
+  { name: "Dimpless®", dose: "5mg", max: 130, description: "SOD do melão Cantaloupe, ingrediente patenteado da fórmula.", badge: "PATENTEADO" },
+  { name: "Trans-Resveratrol", dose: "20mg", max: 130, description: "Composto presente na composição das Cápsulas LipoVitta." },
+  { name: "Opuntia fícus", dose: "50mg", max: 130, description: "Extrato vegetal incluído na composição do produto." },
 ];
 
 const IngredientCard = ({ item, alwaysOpen }: { item: typeof ingredients[0]; alwaysOpen: boolean }) => {
@@ -97,7 +97,7 @@ const IngredientsSection = () => {
           Compostos 100% naturais com dosagens precisas
         </h2>
         <p className="font-sans font-normal text-base mb-4 max-w-xl text-white/85">
-          Cada ingrediente foi selecionado para atuar de forma sinérgica no seu corpo
+          Conheça os ingredientes e as quantidades informadas na composição das Cápsulas LipoVitta
         </p>
         <div className="w-20 h-[3px] mx-auto md:mx-0 rounded-full" style={{ background: "linear-gradient(90deg, #FFFFFF, #9BAE52)" }} />
 
