@@ -1,4 +1,6 @@
 import claraPreBlack from "@/assets/clara-foto.jpg";
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { SEOHead } from "@/components/SEOHead";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
@@ -26,6 +28,13 @@ import { usePreBlackCampaign, PreBlackDemoNotice } from "@/context/PreBlackCampa
 const Index = () => {
   const { phase } = usePreBlackCampaign();
   const live = phase === "live";
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (hash === "#precos") {
+      document.getElementById("precos")?.scrollIntoView({ behavior: "instant", block: "start" });
+    }
+  }, [hash]);
 
   return (
   <GiftFlowProvider>

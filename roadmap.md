@@ -1,5 +1,9 @@
 # Lipolovers
 
+## Advertorial de 10 motivos
+- [x] Criar `/10-motivos` com identidade LipoVitta, fotos originais, dez argumentos baseados nos rótulos e relatos existentes sobre sabor.
+- [x] Validar leitura, fotos, informações nutricionais, relatos e chegada às ofertas com UTMs em 360/390/768/1280 px, sem overflow; compilação e lint aprovados, sete testes de estoque/compra passando. Preços e checkout preservados; sem publicar.
+
 ## Ajustes de comunicação e prova social
 - [x] Remover título de suplemento para lipedema, promessas de tratamento/controle e alegações sobre celulite, inflamação, dor, inchaço e queima de gordura nas seções públicas e no SEO.
 - [x] Retirar contagens de clientes não comprovadas e substituir artes de resultado por relatos reais sobre sabor, sem alterar embalagens, preços ou checkout.
