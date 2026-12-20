@@ -1,5 +1,9 @@
 # Lipolovers
 
+## Reativação do catálogo
+- [x] Liberar todos os seis produtos e kits, com seleção de sabor no Kit Completo e compra direta; preços preservados e brindes ocultos.
+- [x] 26 testes aprovados e lint dos arquivos alterados sem erros; home e Pré Black verificadas em 390/1280 px com kits visíveis, sabor obrigatório e destinos rastreados corretos, sem brindes ou overflow. Sem pedidos reais ou publicação.
+
 ## Marca institucional
 - [x] Remover atribuições pessoais, narrativa de fundadora e destaque pessoal de Clara nas páginas e metadados; preservar embalagens, preços e contatos reais.
 - [x] Validar `/10-motivos`, home, Movimento e Pré Black no navegador em 390/1280 px, sem menções pessoais nos textos e sem overflow; compilação aprovada, sem publicar.

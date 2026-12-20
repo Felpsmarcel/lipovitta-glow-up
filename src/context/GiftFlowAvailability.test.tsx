@@ -8,25 +8,15 @@ const wrapper = ({ children }: { children: React.ReactNode }) => <MemoryRouter><
 
 afterEach(cleanup);
 
-describe("selection stock gate", () => {
-  it.each(["kit-rush", "kit-completo"])("rejects %s before the gift/checkout step", (id) => {
+describe("seleção do catálogo reativado", () => {
+  it.each(["capsulas", "shot-matinal", "shot-rush", "protocolo", "kit-rush", "kit-completo"])("aceita %s nos caminhos alternativos", (id) => {
     const { result } = renderHook(useGiftFlow, { wrapper });
-    act(() => result.current.selectKit({ id, name: id, productCount: 1, checkoutUrl: "https://example.com", value: 225 }));
-    expect(result.current.selectedKit).toBeNull();
+    act(() => result.current.selectKit({ id, name: id, productCount: 1, checkoutUrl: "https://example.com" }));
+    expect(result.current.selectedKit).toMatchObject({ id });
   });
-  it("accepts the restocked Shot Rush on alternate selection paths", () => {
+  it("preserva o sabor ao selecionar o Kit Completo", () => {
     const { result } = renderHook(useGiftFlow, { wrapper });
-    act(() => result.current.selectKit({ id: "shot-rush", name: "Shot Rush", productCount: 1, checkoutUrl: "https://seguro.lipovitta.site/b/9LRFVAL976CC", value: 225 }));
-    expect(result.current.selectedKit).toMatchObject({ id: "shot-rush", value: 225 });
-  });
-  it("preserves an available Protocolo selection when an unavailable kit is attempted", () => {
-    const { result } = renderHook(useGiftFlow, { wrapper });
-    act(() => {
-      result.current.selectKit({ id: "protocolo", name: "Protocolo", productCount: 2, checkoutUrl: "https://example.com", flavor: "Limão", flavorId: "limao", requiresFlavor: true });
-      result.current.setSelectedGiftId("mixer");
-      result.current.selectKit({ id: "kit-completo", name: "Kit Completo", productCount: 3, checkoutUrl: "https://example.com" });
-    });
-    expect(result.current.selectedKit).toMatchObject({ id: "protocolo", flavor: "Limão" });
-    expect(result.current.selectedGiftId).toBe("mixer");
+    act(() => result.current.selectKit({ id: "kit-completo", name: "Kit Completo", productCount: 3, checkoutUrl: "https://example.com", flavor: "Limão", flavorId: "limao", requiresFlavor: true }));
+    expect(result.current.selectedKit).toMatchObject({ id: "kit-completo", flavor: "Limão", flavorId: "limao", requiresFlavor: true });
   });
 });

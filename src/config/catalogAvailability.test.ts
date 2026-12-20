@@ -1,11 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { isCatalogItemAvailable } from "./catalogAvailability";
 
-describe("Rush stock restriction", () => {
-  it.each(["kit-rush", "kit-completo"])("keeps %s blocked until separately authorized", (id) => {
-    expect(isCatalogItemAvailable(id)).toBe(false);
-  });
-  it.each(["shot-rush", "capsulas", "shot-matinal", "protocolo"])("keeps %s available", (id) => {
+describe("catálogo liberado pelo dono", () => {
+  it.each(["capsulas", "shot-matinal", "shot-rush", "protocolo", "kit-rush", "kit-completo"])("permite comprar %s", (id) => {
     expect(isCatalogItemAvailable(id)).toBe(true);
   });
 });

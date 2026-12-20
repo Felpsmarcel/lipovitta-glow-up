@@ -141,6 +141,7 @@ const OfferSection = () => {
 
   const [flavorProtocolo, setFlavorProtocolo] = useState<FlavorId | null>(null);
   const [flavorShot, setFlavorShot] = useState<FlavorId | null>(null);
+  const [flavorCompleto, setFlavorCompleto] = useState<FlavorId | null>(null);
 
 
   /** Registra o clique no CTA e segue para a etapa de brinde. */
@@ -473,7 +474,7 @@ const OfferSection = () => {
 
 
         {/* CARD 0 — Kit Completo LipoVitta */}
-        <div className="max-w-6xl mx-auto mb-10 scroll-mt-32" id="kit-completo-anchor" hidden>
+        <div className="max-w-6xl mx-auto mb-10 scroll-mt-32" id="kit-completo-anchor" hidden={!isCatalogItemAvailable("kit-completo")}>
           <article
             id="card-kit-completo-top"
             className="relative bg-white rounded-2xl border border-[#E8ECF1] overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-12 scroll-mt-32"
@@ -498,8 +499,8 @@ const OfferSection = () => {
             </div>
 
             <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col">
-              <span className="inline-block self-start text-xs font-semibold uppercase tracking-wide text-white bg-[#E63946] px-3 py-1 rounded-full mb-3">
-                Esgotado
+              <span className="inline-block self-start text-xs font-semibold uppercase tracking-wide text-white bg-[#9BAE52] px-3 py-1 rounded-full mb-3">
+                Disponível
               </span>
               <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-medium text-[#4667B4] mb-2 leading-tight">
                 Kit Completo LipoVitta
@@ -554,7 +555,7 @@ const OfferSection = () => {
                 </ul>
               </div>
 
-              <p className="text-sm font-semibold text-muted-foreground mb-4">Esgotado · contém Shot Rush, atualmente sem estoque.</p>
+              <FlavorPicker value={flavorCompleto} onChange={setFlavorCompleto} idPrefix="completo" />
 
               <KitIngredients productIds={["capsulas", "shot-matinal", "shot-rush"]} className="mt-4" />
 
@@ -584,19 +585,19 @@ const OfferSection = () => {
                     ou 3x de R${formatMoney(promoCompleto.value / 3)} sem juros
                   </p>
                 </div>
-                <Button disabled variant="secondary" size="lg" className="min-h-14">
-                  ESGOTADO
+                <Button disabled={!flavorCompleto || !isCatalogItemAvailable("kit-completo")} onClick={() => chooseKit(promoCompleto, "oferta_kit_completo", "COMPRAR KIT COMPLETO", flavorCompleto)} variant="secondary" size="lg" className="min-h-14">
+                  COMPRAR KIT COMPLETO
                 </Button>
               </div>
               <p className="text-xs text-[#5F5F5F] mt-3">
-                Contém Shot Rush, atualmente sem estoque.
+                Escolha o sabor do Shot Matinal e confirme os itens no checkout.
               </p>
             </div>
           </article>
         </div>
 
         {/* CARD 4 — Kit Shot Rush + Cápsulas (destacado no topo) */}
-        <div className="max-w-6xl mx-auto mb-10 scroll-mt-32" id="kit-rush-anchor" hidden>
+        <div className="max-w-6xl mx-auto mb-10 scroll-mt-32" id="kit-rush-anchor" hidden={!isCatalogItemAvailable("kit-rush")}>
           <article
             id="card-kit-rush-top"
             className="relative bg-white rounded-2xl border border-[#E8ECF1] overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-12 scroll-mt-32"
@@ -621,8 +622,8 @@ const OfferSection = () => {
             </div>
 
             <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col">
-              <span className="inline-block self-start text-xs font-semibold uppercase tracking-wide text-white bg-[#E63946] px-3 py-1 rounded-full mb-3">
-                Esgotado · Frutas Vermelhas
+              <span className="inline-block self-start text-xs font-semibold uppercase tracking-wide text-white bg-[#9BAE52] px-3 py-1 rounded-full mb-3">
+                Disponível · Frutas Vermelhas
               </span>
               <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-medium text-[#4667B4] mb-2 leading-tight">
                 Kit Shot Rush + Cápsulas LipoVitta
@@ -700,12 +701,12 @@ const OfferSection = () => {
                     ou 3x de R${formatMoney(promoRush.value / 3)} sem juros
                   </p>
                 </div>
-                <Button disabled variant="secondary" size="lg" className="min-h-14">
-                  ESGOTADO
+                <Button disabled={!isCatalogItemAvailable("kit-rush")} onClick={() => chooseKit(promoRush, "oferta_kit_rush", "COMPRAR KIT RUSH + CÁPSULAS")} variant="secondary" size="lg" className="min-h-14">
+                  COMPRAR KIT RUSH + CÁPSULAS
                 </Button>
               </div>
               <p className="text-xs text-[#5F5F5F] mt-3">
-                Contém Shot Rush, atualmente sem estoque.
+                Shot Rush sabor Frutas Vermelhas + Cápsulas LipoVitta.
               </p>
             </div>
           </article>
