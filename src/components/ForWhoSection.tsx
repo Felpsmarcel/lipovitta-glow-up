@@ -33,7 +33,7 @@ const ForWhoSection = () => {
         </ul>
 
         <a
-          href="#comprar"
+          href="#precos"
           className="inline-block text-white font-bold text-base md:text-lg px-8 py-4 rounded-full shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl"
           style={{ backgroundColor: "#9BAE52" }}
         >

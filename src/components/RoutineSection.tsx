@@ -16,7 +16,7 @@ const RoutineSection = () => {
   const sectionRef = useScrollAnimation();
 
   const scrollToProducts = () => {
-    document.getElementById("produtos")?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("precos")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (

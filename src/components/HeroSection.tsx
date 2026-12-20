@@ -67,7 +67,7 @@ const HeroSection = () => {
 
             <div id="cta" className="mb-4">
               <a
-                href="#comprar"
+                href="#precos"
                 onClick={() => trackCtaClick({ location: "hero", label: "CONHECER A ROTINA LIPOVITTA" })}
                 className="inline-block bg-gradient-brand text-white font-bold text-base sm:text-lg px-10 py-4 rounded-full shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
               >
