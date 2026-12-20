@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import PartnerForm from "@/components/affiliates/PartnerForm";
 import PartnerSimulator from "@/components/partners/PartnerSimulator";
 import { PARTNER_OFFERS, partnerMoney, simulatePartnerOrder, type PartnerProduct } from "@/config/partnerOffers";
-import logo from "@/assets/logo-lipovitta.png";
+import logo from "@/assets/logo-lipovitta-institucional.png";
 import capsules from "@/assets/capsulas-lipovitta.png";
 import tangerine from "@/assets/shot-matinal-tangerina.jpg";
 import lemon from "@/assets/shot-matinal-limao.jpg";

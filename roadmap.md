@@ -1,5 +1,9 @@
 # Lipolovers
 
+## Marca institucional
+- [x] Remover atribuições pessoais, narrativa de fundadora e destaque pessoal de Clara nas páginas e metadados; preservar embalagens, preços e contatos reais.
+- [x] Validar `/10-motivos`, home, Movimento e Pré Black no navegador em 390/1280 px, sem menções pessoais nos textos e sem overflow; compilação aprovada, sem publicar.
+
 ## Advertorial de 10 motivos
 - [x] Criar `/10-motivos` com identidade LipoVitta, fotos originais, dez argumentos baseados nos rótulos e relatos existentes sobre sabor.
 - [x] Validar leitura, fotos, informações nutricionais, relatos e chegada às ofertas com UTMs em 360/390/768/1280 px, sem overflow; compilação e lint aprovados, sete testes de estoque/compra passando. Preços e checkout preservados; sem publicar.

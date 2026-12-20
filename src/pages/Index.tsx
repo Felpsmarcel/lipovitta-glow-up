@@ -1,4 +1,4 @@
-import claraPreBlack from "@/assets/clara-foto.jpg";
+import capsules from "@/assets/capsulas-lipovitta.png";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { SEOHead } from "@/components/SEOHead";
@@ -63,9 +63,9 @@ const Index = () => {
         {live && <OfferSection />}
         {live && <ProductsSection />}
 
-        {live && <section className="pb-clara" aria-labelledby="pb-clara-title"><div className="pb-clara-inner">
-          <img src={claraPreBlack} alt="Clara Caldas com as Cápsulas LipoVitta" width="900" height="1600" loading="lazy" />
-          <div><small>LipoVitta por Clara Caldas</small><h2 id="pb-clara-title">Seu cuidado.<br />Sua rotina. Sua LipoVitta.</h2><p>Cápsulas e Shot Matinal: escolha os produtos que combinam com a sua rotina e aproveite 30% de desconto na Pré Black.</p><a href="#precos">ESCOLHER MEUS FAVORITOS</a></div>
+        {live && <section className="pb-brand" aria-labelledby="pb-brand-title"><div className="pb-brand-inner">
+          <img src={capsules} alt="Embalagem original das Cápsulas LipoVitta" width="900" height="1600" loading="lazy" />
+          <div><small>LipoVitta</small><h2 id="pb-brand-title">Seu cuidado.<br />Sua rotina. Sua LipoVitta.</h2><p>Cápsulas e Shot Matinal: escolha os produtos que combinam com a sua rotina e aproveite 30% de desconto na Pré Black.</p><a href="#precos">ESCOLHER MEUS FAVORITOS</a></div>
         </div></section>}
 
         {/* Routine: light grey */}

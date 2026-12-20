@@ -10,7 +10,7 @@ import { PRE_BLACK_CONFIG } from "@/config/preBlack";
 import { usePreBlackMotion } from "@/hooks/usePreBlackMotion";
 import { usePreBlackCampaign, PreBlackDemoNotice } from "@/context/PreBlackCampaignContext";
 import { trackCtaClick } from "@/lib/tracking";
-import logo from "@/assets/logo-lipovitta.png";
+import logo from "@/assets/logo-lipovitta-institucional.png";
 import kit from "@/assets/kit-completo-lipovitta.png.asset.json";
 import tangerina from "@/assets/shot-matinal-tangerina.jpg";
 import limao from "@/assets/shot-matinal-limao.jpg";
@@ -62,7 +62,7 @@ function TeaserContent() {
 
       <section className="pb-products pb-shell" aria-labelledby="products-title">
         <div className="pb-section-heading" data-pb-motion="scroll"><p className="pb-eyebrow">O SEU RITUAL LIPOVITTA</p><h2 id="products-title">Seus favoritos da LipoVitta,<br className="hidden md:block" /> com 30% de desconto.</h2><p>Shot Matinal e LipoVitta Cápsulas para a sua rotina.</p></div>
-        <figure className="pb-kit" data-pb-motion="scroll"><img src={kitUrl} alt="Linha LipoVitta com Cápsulas, três sabores de Shot Matinal e Shot Rush" loading="lazy" width="1600" height="900" /><figcaption><span>UM SISTEMA. A SUA ROTINA.</span><span>LipoVitta por Clara Caldas</span></figcaption></figure>
+        <figure className="pb-kit" data-pb-motion="scroll"><img src={kitUrl} alt="Linha LipoVitta com Cápsulas, três sabores de Shot Matinal e Shot Rush" loading="lazy" width="1600" height="900" /><figcaption><span>UM SISTEMA. A SUA ROTINA.</span><span>LipoVitta</span></figcaption></figure>
         <div className="pb-flavors" data-pb-motion="scroll"><div><p className="pb-eyebrow">SHOT MATINAL</p><h3>Qual é o seu sabor?</h3></div><div className="pb-flavor-list">{[[tangerina, "Tangerina"], [limao, "Limão"], [abacaxi, "Abacaxi"]].map(([src, name]) => <figure key={name}><img src={src} alt={`Shot Matinal ${name}`} width="180" height="220" loading="lazy" /><figcaption>{name}</figcaption></figure>)}</div></div>
       </section>
 
@@ -102,7 +102,7 @@ export default function PreBlack() {
       />
       <a className="pb-skip" href="#pre-black-content">Ir para o conteúdo</a>
       <header className="pb-header pb-shell">
-        <a href="/" aria-label="LipoVitta — página inicial"><img src={logo} width="154" height="84" alt="LipoVitta por Clara Caldas" /></a>
+        <a href="/" aria-label="LipoVitta — página inicial"><img src={logo} width="154" height="84" alt="LipoVitta" /></a>
         {live && <Button asChild variant="ghost" className="pb-header-link"><a href="#ofertas">VER OFERTAS <ArrowDown aria-hidden="true" /></a></Button>}
       </header>
 

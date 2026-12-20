@@ -508,7 +508,7 @@ const OfferSection = () => {
                 A rotina completa: Cápsula, Shot Matinal e Shot Rush em um único pedido.
               </p>
               <p className="font-sans text-[#555] text-sm sm:text-base mb-4">
-                Aproveite o máximo do Sistema LipoVitta por Clara Caldas. Cápsula como base diária, Shot Matinal para o ritual da manhã e Shot Rush para disposição e performance.
+                Aproveite o máximo do Sistema LipoVitta. Cápsula como base diária, Shot Matinal para o ritual da manhã e Shot Rush para disposição e performance.
               </p>
 
               <div className="flex flex-wrap gap-2 mb-4">
@@ -631,7 +631,7 @@ const OfferSection = () => {
                 Energia, vitalidade e cuidado corporal em uma rotina só.
               </p>
               <p className="font-sans text-[#555] text-sm sm:text-base mb-4">
-                Une o Shot Rush sabor Frutas Vermelhas (disposição e performance) com a Cápsula LipoVitta, motor do Sistema LipoVitta por Clara Caldas.
+                Une o Shot Rush sabor Frutas Vermelhas (disposição e performance) com a Cápsula LipoVitta, motor do Sistema LipoVitta.
               </p>
 
               <div className="flex flex-wrap gap-2 mb-4">

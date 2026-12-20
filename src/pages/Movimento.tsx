@@ -4,16 +4,16 @@ import { Button } from "@/components/ui/button";
 import Footer from "@/components/Footer";
 import { SEOHead } from "@/components/SEOHead";
 import { MOVIMENTO_CONFIG, formatMovimentoPrice, getMovimentoCheckoutUrl } from "@/config/movimento";
-import logo from "@/assets/logo-lipovitta.png";
-import clara from "@/assets/clara-foto.jpg";
+import logo from "@/assets/logo-lipovitta-institucional.png";
+
 
 const price = formatMovimentoPrice();
 
 const pillars = [
   { title: "Conhecimento", items: ["1 encontro ao vivo por mês com especialista convidado", "Material complementar em PDF", "Gravações disponíveis enquanto a assinatura estiver ativa"] },
-  { title: "Rotina de autocuidado", items: ["Planner mensal de autocuidado", "Checklist semanal de hábitos possíveis", "A rotina real da Clara, toda semana"] },
-  { title: "Autoestima", items: ["Reflexões semanais com a Clara", "Atividades mensais sobre imagem corporal e comparação"] },
-  { title: "Conexão no WhatsApp", items: ["Grupo oficial com moderação", "Conversas programadas com a Clara", "Enquetes para escolher os próximos temas"] },
+  { title: "Rotina de autocuidado", items: ["Planner mensal de autocuidado", "Checklist semanal de hábitos possíveis", "Conteúdos semanais sobre rotina de autocuidado"] },
+  { title: "Autoestima", items: ["Reflexões semanais sobre autoestima", "Atividades mensais sobre imagem corporal e comparação"] },
+  { title: "Conexão no WhatsApp", items: ["Grupo oficial com moderação", "Conversas programadas na comunidade", "Enquetes para escolher os próximos temas"] },
   { title: "Benefícios LipoVitta", items: ["Condições exclusivas nos produtos LipoVitta", "Vantagens com parceiros", "Acesso antecipado a lançamentos"] },
 ];
 
@@ -49,7 +49,7 @@ export default function Movimento() {
     <div className="min-h-screen bg-background text-foreground">
       <SEOHead
         title={`${MOVIMENTO_CONFIG.name} — comunidade por ${price}/mês`}
-        description={`Encontros com especialistas, rotina de autocuidado e uma comunidade no WhatsApp com a Clara. ${price} por mês.`}
+        description={`Encontros com especialistas, rotina de autocuidado e uma comunidade LipoVitta no WhatsApp. ${price} por mês.`}
         canonicalUrl="https://lipovitta.site/movimento"
       />
       <header className="border-b border-border">
@@ -72,7 +72,7 @@ export default function Movimento() {
             <p className="mt-6 text-3xl font-bold text-foreground">{price}<span className="text-base font-normal text-muted-foreground">/mês</span></p>
             <JoinButton className="mt-5 w-full sm:w-auto" />
           </div>
-          <img src={clara} alt="Clara Rego, criadora do Movimento LipoVitta" className="aspect-[4/5] w-full rounded-lg object-cover" />
+          <div className="flex aspect-[4/5] items-center justify-center rounded-lg bg-muted p-8"><img src={logo} alt="Movimento LipoVitta" className="w-full max-w-sm object-contain" /></div>
         </section>
 
         <section className="bg-muted/40 py-12 md:py-16">

@@ -1,4 +1,4 @@
-import logoImg from "@/assets/logo-lipovitta.png";
+import logoImg from "@/assets/logo-lipovitta-institucional.png";
 import { paymentIcons } from "@/components/PaymentIcons";
 import { buildWhatsAppAffiliateLink } from "@/lib/whatsapp";
 import { trackContact } from "@/lib/tracking";
@@ -19,7 +19,7 @@ const helpLinks = [
   },
   {
     key: "email",
-    label: "lipovitta@clarinhacbr.com.br",
+    label: "E-mail de atendimento",
     href: "mailto:lipovitta@clarinhacbr.com.br",
   },
 ];
@@ -68,8 +68,7 @@ const Footer = ({ contactActions = false }: { contactActions?: boolean }) => (
             style={{ maxWidth: 180, filter: "brightness(0) invert(1)" }}
           />
           <p className="text-white/75 text-sm leading-relaxed max-w-xs">
-            Cuidado diário para mulheres que convivem com lipedema. Criado por
-            Clara Caldas.
+            LipoVitta: produtos e informações para uma rotina de autocuidado.
           </p>
           <p className="text-white/55 text-xs leading-relaxed max-w-xs mt-3">
             Este produto não substitui orientação médica. Resultados individuais
@@ -143,7 +142,7 @@ const Footer = ({ contactActions = false }: { contactActions?: boolean }) => (
 
       <div className="border-t border-white/15 mt-12 pt-6 flex flex-col md:flex-row items-center justify-between gap-2">
         <p className="text-white/80 text-xs text-center md:text-left">
-          © 2026 LipoVitta por Clara Caldas. Todos os direitos reservados.
+          © 2026 LipoVitta. Todos os direitos reservados.
         </p>
         <p className="text-white/80 text-xs">
           Feito com cuidado para mulheres reais.

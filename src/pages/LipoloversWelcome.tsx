@@ -8,7 +8,7 @@ import { SEOHead } from "@/components/SEOHead";
 import Footer from "@/components/Footer";
 import { supabase } from "@/integrations/supabase/client";
 import { LIPOLOVERS_CONFIG, LIPOLOVERS_GIFTS, type LipoloversFlavorId, type LipoloversPlanId } from "@/config/lipolovers";
-import logo from "@/assets/logo-lipovitta.png";
+import logo from "@/assets/logo-lipovitta-institucional.png";
 
 const schema = z.object({
   full_name: z.string().trim().min(2, "Informe seu nome").max(120),

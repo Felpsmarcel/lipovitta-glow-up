@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import logoImg from "@/assets/logo-lipovitta.png";
+import logoImg from "@/assets/logo-lipovitta-institucional.png";
 
 type State = "loading" | "ready" | "already" | "invalid" | "success" | "error";
 

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import IngredientsAccordion, { NutritionAccordion } from "@/components/IngredientsAccordion";
 import { PRODUCT_INGREDIENTS } from "@/data/productIngredients";
 import { trackCtaClick } from "@/lib/tracking";
-import logo from "@/assets/logo-lipovitta.png";
+import logo from "@/assets/logo-lipovitta-institucional.png";
 import capsules from "@/assets/capsulas-lipovitta.png";
 import tangerine from "@/assets/shot-matinal-tangerina.jpg";
 import lemon from "@/assets/shot-matinal-limao.jpg";
@@ -44,7 +44,7 @@ export default function DezMotivos() {
       <main id="leitura">
         <section className="reasons-hero reasons-shell">
           <div className="reasons-intro">
-            <p className="reasons-disclosure">Conteúdo da marca · LipoVitta por Clara Caldas</p>
+            <p className="reasons-disclosure">Conteúdo da marca · LipoVitta</p>
             <h1>10 motivos para escolher a LipoVitta</h1>
             <p className="reasons-lead">Seu cuidado começa com uma escolha informada.</p>
             <p>Composição, sabores e experiências de quem já provou. Um guia para conhecer a linha e decidir o que combina com a sua rotina.</p>

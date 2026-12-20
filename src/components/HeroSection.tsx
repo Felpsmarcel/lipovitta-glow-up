@@ -1,5 +1,5 @@
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import claraVideo from "@/assets/clara-hero.mp4.asset.json";
+import capsules from "@/assets/capsulas-lipovitta.png";
 import { trackCtaClick } from "@/lib/tracking";
 
 const HeroSection = () => {
@@ -48,16 +48,16 @@ const HeroSection = () => {
           {/* Coluna texto */}
           <div className="lg:basis-[58%] text-center lg:text-left">
             <span className="inline-block text-xs font-semibold mb-4 tracking-[2px] uppercase text-primary">
-              Por Clara Caldas
+              LipoVitta
             </span>
 
             <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-[3.75rem] font-extrabold leading-[1.05] text-foreground mb-5 md:mb-6">
-              Lipedema faz parte da minha história. O{" "}
-              <span className="text-gradient-brand">cuidado diário</span> faz parte da minha rotina.
+              Conheça a LipoVitta para sua{" "}
+              <span className="text-gradient-brand">rotina de autocuidado.</span>
             </h1>
 
             <p className="font-sans font-normal text-base sm:text-lg text-foreground/80 mb-4 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              Eu sou Clara Caldas e também convivo com lipedema. Sei o que é acordar inchada, com as pernas pesadas e sem energia. Criei a rotina LipoVitta para o cuidado diário que eu mesma precisava. Hoje minha rotina é outra — e a sua também pode mudar aos poucos.
+              Cápsulas, Shot Matinal e Shot Rush: conheça a composição, os sabores e as orientações de uso. Escolha os produtos que fazem sentido para sua rotina, com informação para decidir.
             </p>
 
             <p className="font-quote text-lg sm:text-xl mb-6 max-w-xl mx-auto lg:mx-0 text-accent">
@@ -99,15 +99,13 @@ const HeroSection = () => {
                   boxShadow: "0 20px 60px hsl(var(--primary) / 0.18)",
                 }}
               >
-                <video
-                  src={claraVideo.url}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                  aria-label="Clara Caldas — criadora da rotina LipoVitta"
-                  className="w-full h-full object-cover"
+                <img
+                  src={capsules}
+                  alt="Embalagem original das Cápsulas LipoVitta"
+                  width={500}
+                  height={500}
+                  fetchPriority="high"
+                  className="w-full h-full object-contain bg-white"
                 />
               </div>
 
@@ -118,18 +116,7 @@ const HeroSection = () => {
 
             </div>
 
-            <p className="text-sm mt-4 text-foreground/60">
-              📍{" "}
-              <a
-                href="https://www.instagram.com/clarinhacbr/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:underline text-primary"
-              >
-                @clarinhacbr
-              </a>{" "}
-              no Instagram
-            </p>
+
           </div>
         </div>
       </div>

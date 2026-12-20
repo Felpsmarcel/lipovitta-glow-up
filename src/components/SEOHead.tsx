@@ -13,7 +13,7 @@ export const SEOHead = ({
   title,
   description,
   keywords = "LipoVitta, Cápsulas LipoVitta, Shot Matinal, autocuidado, rotina de bem-estar",
-  ogImage = "https://cdn.abacus.ai/images/4b9c67ed-695b-4262-881c-483c94f51e98.png",
+  ogImage = "https://lipovitta.site/logo-lipovitta-institucional.png",
   ogType = "website",
   canonicalUrl,
 }: SEOHeadProps) => {

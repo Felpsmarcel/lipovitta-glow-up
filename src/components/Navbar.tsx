@@ -1,7 +1,6 @@
 import { usePreBlackCampaign } from "@/context/PreBlackCampaignContext";
 import { useState, useEffect } from "react";
-import lipovittaLogo from "@/assets/lipovitta-logo.png.asset.json";
-import { assetUrl } from "@/lib/assetUrl";
+import lipovittaLogo from "@/assets/logo-lipovitta-institucional.png";
 import { trackCtaClick } from "@/lib/tracking";
 
 const Navbar = () => {
@@ -24,8 +23,8 @@ const Navbar = () => {
     >
       <div className="container mx-auto flex items-center justify-between py-3 px-4 gap-3">
         <img
-          src={assetUrl(lipovittaLogo.url)}
-          alt="LipoVitta por Clara Caldas"
+          src={lipovittaLogo}
+          alt="LipoVitta"
           width={160}
           height={40}
           className="h-10 w-auto max-w-[150px] sm:max-w-none object-contain rounded"

@@ -10,7 +10,7 @@ import LipoloversLeadDialog from "@/components/lipolovers/LipoloversLeadDialog";
 import { KitIngredients } from "@/components/IngredientsAccordion";
 import { LIPOLOVERS_CONFIG, LIPOLOVERS_GIFTS, type LipoloversFlavorId } from "@/config/lipolovers";
 import { trackViewContent } from "@/lib/tracking";
-import logo from "@/assets/logo-lipovitta.png";
+import logo from "@/assets/logo-lipovitta-institucional.png";
 import comboOriginal from "@/assets/combo-lipovitta.png.asset.json";
 import tangerina from "@/assets/shot-matinal-tangerina.jpg";
 import limao from "@/assets/shot-matinal-limao.jpg";

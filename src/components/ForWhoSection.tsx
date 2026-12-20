@@ -1,5 +1,5 @@
 import { CheckCircle } from "lucide-react";
-import claraFoto from "@/assets/clara-foto.jpg";
+import capsules from "@/assets/capsulas-lipovitta.png";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const items = [
@@ -43,9 +43,9 @@ const ForWhoSection = () => {
 
       <div className="flex-1 flex justify-center">
         <img
-          src={claraFoto}
-          alt="Clara — LipoVitta"
-          className="w-72 h-80 md:w-80 md:h-96 rounded-2xl object-cover border-2 border-[rgba(123,163,62,0.4)] shadow-lg"
+          src={capsules}
+          alt="Embalagem original das Cápsulas LipoVitta"
+          className="w-72 h-80 md:w-80 md:h-96 rounded-2xl object-contain bg-white border-2 border-[rgba(123,163,62,0.4)] shadow-lg"
         />
 
       </div>

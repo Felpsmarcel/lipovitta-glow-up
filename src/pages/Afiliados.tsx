@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { SEOHead } from "@/components/SEOHead";
 import Footer from "@/components/Footer";
 import { Link } from "react-router-dom";
-import logoImg from "@/assets/logo-lipovitta.png";
+import logoImg from "@/assets/logo-lipovitta-institucional.png";
 import AffiliateForm from "@/components/affiliates/AffiliateForm";
 import PartnerForm from "@/components/affiliates/PartnerForm";
 

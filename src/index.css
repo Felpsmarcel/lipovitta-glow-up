@@ -347,20 +347,20 @@ input:focus-visible {
 .lipovitta-campaign main > .pre-black { padding-bottom: 0; }
 .lipovitta-campaign #precos, .pre-black-live #precos { scroll-margin-top: 80px; background: #f0f3f8 !important; padding-top: 64px; }
 .lipovitta-campaign #complementos, .pre-black-live #complementos { padding-top: 48px; }
-.pb-clara { background: #182443; color: white; padding: 64px 24px; }
-.pb-clara-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; }
-.pb-clara img { width: 100%; max-height: 560px; object-fit: cover; object-position: center 34%; border-radius: 4px; }
-.pb-clara h2 { font-size: clamp(30px, 3.5vw, 46px); line-height: 1.15; margin-block: 18px; }
-.pb-clara p { line-height: 1.8; color: #e1e6f0; margin-bottom: 24px; }
-.pb-clara small { text-transform: uppercase; letter-spacing: .2em; color: #b7ca70; }
-.pb-clara a { display: inline-flex; background: #b7ca70; color: #182443; font-weight: 700; padding: 16px 22px; border-radius: 4px; font-size: 12px; }
+.pb-brand { background: #182443; color: white; padding: 64px 24px; }
+.pb-brand-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; }
+.pb-brand img { width: 100%; max-height: 560px; object-fit: contain; object-position: center 34%; border-radius: 4px; }
+.pb-brand h2 { font-size: clamp(30px, 3.5vw, 46px); line-height: 1.15; margin-block: 18px; }
+.pb-brand p { line-height: 1.8; color: #e1e6f0; margin-bottom: 24px; }
+.pb-brand small { text-transform: uppercase; letter-spacing: .2em; color: #b7ca70; }
+.pb-brand a { display: inline-flex; background: #b7ca70; color: #182443; font-weight: 700; padding: 16px 22px; border-radius: 4px; font-size: 12px; }
 @media(max-width: 767px) {
   .pb-live-discount { font-size: 108px; margin-top: 20px; }
   .pb-hero-live .pb-hero-grid { gap: 16px; }
   .pb-hero-live .pb-hero-kit > img { max-height: 280px; }
-  .pb-clara-inner { grid-template-columns: 1fr; gap: 24px; }
-  .pb-clara { padding-block: 40px; }
-  .pb-clara img { max-height: 420px; }
+  .pb-brand-inner { grid-template-columns: 1fr; gap: 24px; }
+  .pb-brand { padding-block: 40px; }
+  .pb-brand img { max-height: 420px; }
 }
 
 /* Commercial partners: local theme, independent of retail and subscription. */
