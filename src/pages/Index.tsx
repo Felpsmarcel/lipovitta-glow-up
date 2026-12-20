@@ -17,8 +17,7 @@ import TrustBar from "@/components/TrustBar";
 import { GiftFlowProvider } from "@/context/GiftFlowContext";
 
 import Footer from "@/components/Footer";
-import WhatsAppButton from "@/components/WhatsAppButton";
-import AffiliateFloatingButton from "@/components/AffiliateFloatingButton";
+import { trackCtaClick } from "@/lib/tracking";
 import ExitIntentPopup from "@/components/ExitIntentPopup";
 import PreBlackLiveHero from "@/components/pre-black/PreBlackLiveHero";
 import { usePreBlackCampaign, PreBlackDemoNotice } from "@/context/PreBlackCampaignContext";
@@ -30,7 +29,7 @@ const Index = () => {
 
   return (
   <GiftFlowProvider>
-    <div className={`min-h-screen bg-background${live ? " lipovitta-campaign" : ""}`}>
+    <div className={`min-h-screen bg-background pb-[calc(80px+env(safe-area-inset-bottom))] md:pb-0${live ? " lipovitta-campaign" : ""}`}>
       <PreBlackDemoNotice />
         <SEOHead
           title={live ? "Pré Black LipoVitta — 30% OFF com o cupom BLACKLIPOVITTA" : "Cápsulas e Shot Matinal para sua rotina"}
@@ -107,9 +106,25 @@ const Index = () => {
       {/* → Footer: AZUL */}
       <SectionSwoosh direction="white-to-blue" />
 
-      <Footer />
-      <WhatsAppButton />
-      <AffiliateFloatingButton />
+      <Footer contactActions />
+      <nav
+        aria-label="Acesso rápido às ofertas"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] md:hidden"
+      >
+        <a
+          href="#precos"
+          onClick={(event) => {
+            event.preventDefault();
+            trackCtaClick({ location: "barra_inferior_ofertas", label: "Ver ofertas" });
+            document.getElementById("precos")?.scrollIntoView({
+              behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+            });
+          }}
+          className="flex min-h-12 items-center justify-center rounded-full bg-primary px-6 text-base font-bold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        >
+          Ver ofertas
+        </a>
+      </nav>
 
       {!live && <ExitIntentPopup />}
     </div>
