@@ -23,8 +23,11 @@ import { usePreBlackCampaign } from "@/context/PreBlackCampaignContext";
 
 
 const LINK_CAPSULAS = "https://seguro.lipovitta.site/b/CIG6J1D5VEGW";
-// Página do catálogo onde a cliente confirma o sabor do Shot Matinal.
-const LINK_PROTOCOLO = "https://lipovitta2.catalog.yampi.io/capsulas-lipovitta/p";
+const PROTOCOLO_FLAVOR_LINKS = {
+  abacaxi: "https://seguro.lipovitta.site/b/OLARB2GZLVK0",
+  limao: "https://seguro.lipovitta.site/b/JP74XU7YP0GG",
+  tangerina: "https://seguro.lipovitta.site/b/GJIS14XKB1KO",
+} as const;
 const LINK_SHOT = "https://seguro.lipovitta.site/b/OSFWLDJPY68W";
 const LINK_KIT_RUSH = "https://seguro.lipovitta.site/b/3QUPWLJZ74U8";
 const LINK_KIT_COMPLETO = "https://seguro.lipovitta.site/b/CLF9IC4LPI8K";
@@ -44,7 +47,7 @@ type FlavorId = (typeof SHOT_FLAVORS)[number]["id"];
  */
 const SHOT_FLAVOR_LINKS: Record<string, Partial<Record<FlavorId, string>>> = {
   "shot-matinal": {},
-  protocolo: {},
+  protocolo: PROTOCOLO_FLAVOR_LINKS,
   "kit-completo": {},
 };
 
@@ -122,7 +125,7 @@ const FlavorPicker = ({
 const KIT_CAPSULAS: SelectedKit = { id: "capsulas", name: "LipoVitta Cápsulas", productCount: 1, checkoutUrl: LINK_CAPSULAS, value: BASE_PRICES["capsulas"], sku: "CIG6J1D5VEGW" };
 const KIT_SHOT: SelectedKit = { id: "shot-matinal", name: "Shot Matinal LipoVitta", productCount: 1, checkoutUrl: LINK_SHOT, value: BASE_PRICES["shot-matinal"], sku: "PW60UM0Y2J" };
 const KIT_RUSH: SelectedKit = { id: "kit-rush", name: "Kit Shot Rush + Cápsulas", productCount: 2, checkoutUrl: LINK_KIT_RUSH, value: BASE_PRICES["kit-rush"], sku: "3QUPWLJZ74U8" };
-const KIT_PROTOCOLO: SelectedKit = { id: "protocolo", name: "Protocolo Completo LipoVitta", productCount: 2, checkoutUrl: LINK_PROTOCOLO, value: BASE_PRICES["protocolo"], sku: "RPQ0CD6N6Q8C" };
+const KIT_PROTOCOLO: SelectedKit = { id: "protocolo", name: "Protocolo Completo LipoVitta", productCount: 2, checkoutUrl: PROTOCOLO_FLAVOR_LINKS.abacaxi, value: BASE_PRICES["protocolo"], sku: "RPQ0CD6N6Q8C" };
 const KIT_COMPLETO: SelectedKit = { id: "kit-completo", name: "Kit Completo LipoVitta", productCount: 3, checkoutUrl: LINK_KIT_COMPLETO, value: BASE_PRICES["kit-completo"], sku: "CLF9IC4LPI8K" };
 
 type PromoKit = SelectedKit & { originalValue: number; discountPct: number; hasDiscount: boolean };

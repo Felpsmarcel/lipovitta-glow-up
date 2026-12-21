@@ -12,7 +12,7 @@ vi.mock("@/components/IngredientsAccordion", () => ({ default: () => null, Nutri
 afterEach(() => { cleanup(); vi.restoreAllMocks(); track.mockReset(); });
 describe("restocked Shot Rush checkout", () => {
   it("opens the existing checkout directly at R$225 with tracking and no gift", () => {
-    const checkoutUrl = "https://seguro.lipovitta.site/b/9LRFVAL976CC";
+    const checkoutUrl = "https://seguro.lipovitta.site/r/5NYVZ7D8UT";
     const trackedUrl = `${checkoutUrl}?utm_source=meta&utm_term=eid_test`;
     track.mockReturnValue({ eventId: "test", url: trackedUrl });
     const open = vi.spyOn(window, "open").mockImplementation(() => null);
